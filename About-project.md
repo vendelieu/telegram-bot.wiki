@@ -21,3 +21,7 @@ logic.
 The library interface is intentionally not complicated by all sorts of filters, steps, exception handling and other all
 sorts of features to not complicate the basic processing as the library API already gives the opportunity to build the
 necessary actions yourself.
+
+## See also
+* [Installation](https://github.com/vendelieu/telegram-bot/wiki/Installation)
+* [First bot](https://github.com/vendelieu/telegram-bot/wiki/First-bot)
