@@ -73,3 +73,9 @@ Manual processing can be convenient for processing certain types of updates.
 It is also worth noting that if you define the same commands in the two modes, they can be processed several times.
 
 _All sources can be found in the folder with [examples](https://github.com/vendelieu/telegram-bot/tree/master/samples) - [Echo bot sample](https://github.com/vendelieu/telegram-bot/tree/master/samples/echo)_
+
+## See also
+* [Actions](https://github.com/vendelieu/telegram-bot/wiki/Actions)
+* [Features](https://github.com/vendelieu/telegram-bot/wiki/Features)
+* [Updates handling](https://github.com/vendelieu/telegram-bot/wiki/Updates-handling)
+* [Manual Dsl](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl)
