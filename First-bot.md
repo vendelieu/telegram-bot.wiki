@@ -66,6 +66,7 @@ suspend fun main() {
         }
      }
 ```
+Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot/blob/master/samples/poll/src/main/kotlin/com/github/vendelieu/samples/PollApplication.kt).
 
 Manual processing can be convenient for processing certain types of updates.
 
