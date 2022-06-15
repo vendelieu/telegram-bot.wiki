@@ -53,3 +53,6 @@ dependencies {
     implementation("com.github.vendelieu:telegram-bot:$tgbotVersion")
 }
 ```
+
+## Next step
+* [First bot](https://github.com/vendelieu/telegram-bot/wiki/First-bot)
