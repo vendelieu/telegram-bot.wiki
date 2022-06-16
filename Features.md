@@ -1,5 +1,11 @@
 # Actions Methods.
-Different actions may have different Features depending on the Telegram Bot Api.
+Different actions may have different [`Features`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-feature/index.html) depending on the Telegram Bot Api, such as:
+[`OptionsFeature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-options-feature/index.html),
+[`MarkupFeature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-markup-feature/index.html)
+[`EntitiesFeature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-entities-feature/index.html)
+[`CaptionFeature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-caption-feature/index.html).
+
+Let's take a closer look at them:
 
 ## Options
 For example, [`OptionsFeature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces.features/-options-feature/index.html) is used to pass optional parameters.
