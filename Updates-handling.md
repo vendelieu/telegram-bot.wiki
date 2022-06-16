@@ -1,0 +1,123 @@
+# How things work inside?
+
+Let's take a closer look at the processing.
+
+Updates in annotation mode are processed in a certain priority, which you can see in the graph:
+
+![Priority](https://user-images.githubusercontent.com/3987067/173969478-d9bd620c-7533-4939-9c7a-282071542b85.png)
+
+So even if the bot is in input listening mode, this will not prevent the user from switching to another command, \
+it also protects against getting the command through the input, i.e. when you listen for example to the username, and you get a `/start` command to input.
+
+# And what interesting things do we see outside?
+
+Let's look at it by examples
+
+### Input waiting
+
+Besides the usual commands, the library also provides an input waiting interface that can be used for multistep logic:
+
+```kotlin
+@TelegramCommand(["/start"])
+suspend fun start(user: User, bot: TelegramBot) {
+    message { "Hello, please enter your name:" }.send(to = user, via = bot)
+    bot.input.set(user.id, "nameInputCatch")
+}
+
+@TelegramInput(["nameInputCatch"])
+suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
+    message { "My name is Adam, nice to meet you ${update.text}!" }.send(update.user, bot)
+}
+```
+
+The basic implementation of waiting inputs uses `synchronized(WeakHashMap<>)`\
+but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
+(redis/caffeine/etc.).\
+All you have to do is implement [`BotWaitingInput`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces/-bot-waiting-input/index.html) interface.
+
+### Handling unhandled :)
+
+It is also possible to process updates that have not been processed by any command or input.
+
+```kotlin
+@TelegramUnhandled
+suspend fun unhandledUpdates(user: User, bot: TelegramBot) {
+    message { "The bot does not understand what you want him to do." }.send(user, bot)
+}
+```
+
+### Callback processing
+
+With the callback you can pass data in the format query parameters, \
+e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
+in the format of key=value with `&` separator.
+
+you must use the parameter name in the target function or use the `@TelegramParameter` annotation to pass the data
+correctly.
+
+The correct target function for our command `greeting?name=Adam` would be this example:
+
+```kotlin
+@TelegramCommand(["greeting"])
+suspend fun greeting(name: String, user: User, bot: TelegramBot) {
+    message { "Hello, $name" }.send(to = user, via = bot)
+}
+```
+
+or with `@TelegramParameter` annotation:
+
+```kotlin
+@TelegramCommand(["greeting"])
+suspend fun greeting(@TelegramParameter("name") anyParameterName: String, user: User, bot: TelegramBot) {
+    message { "Hello, $anyParameterName" }.send(to = user, via = bot)
+}
+```
+
+The use of `@TelegramParameter` annotation is also very helpful\
+when you need to send a large amount of data because the Telegram API has a limit of 64 characters in the callback.
+
+So you can abbreviate the variable names in the callback itself and use clear readable names in the code.
+
+#### Supported value types
+
+Values passed through the callback can only be of certain java base types as:
+
+- String
+- Integer
+- Long
+- Short
+- Float
+- Double
+
+If a parameter was declared as a certain type, but the past value does not match, then `null` will be passed.
+
+### Magical objects
+
+After explaining the magic of transferring data through the callback, a reasonable question may arise, \
+what are the objects `User`, `TelegramBot`, `ProcessedUpdate` and how do they get to the target function\
+if they are not specified anywhere in the callback, in the command or in the input?
+
+The point is that these are internal library magic objects that are automatically passed to the target function if they
+have been declared.\
+That is, if you need them, you can declare, and they will be transferred, if not, and there will be no problem.
+
+- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.types.internal/-processed-update/index.html) - current update processed by bot.
+- [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.types/-user/index.html) - user object, for those cases when we do not need to use all update, but only user to send him a message.
+- And finally [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot/-telegram-bot/index.html), this is the instance of the current bot required for sending actions.
+
+It is also possible to add your own magic objects with [`MagicObject`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces/-magic-object/index.html) interface:
+
+```kotlin
+data class UserContext(val id: Long)
+
+bot.addMagicObject(UserContext::class.java) {
+    object : MagicObject<UserContext> {
+        //object will be dynamically generated by this function each time
+        override fun get(update: ProcessedUpdate, bot: TelegramBot): UserContext {
+            // You can, for example, take the internal user ID from the database by telegramId
+            // db.select().from(User).where(telegram_id = update.user.id)
+            return UserContext(1)
+        }
+    }
+}
+```
