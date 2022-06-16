@@ -2,7 +2,7 @@
 
 Let's take a closer look at the processing.
 
-Updates in annotation mode are processed in a certain priority, which you can see in the graph:
+Updates in annotation mode are processed in a certain priority, which you can see in the image:
 
 ![Priority](https://user-images.githubusercontent.com/3987067/173969478-d9bd620c-7533-4939-9c7a-282071542b85.png)
 
