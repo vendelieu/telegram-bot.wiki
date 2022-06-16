@@ -76,3 +76,5 @@ suspend fun main() {
 ```
 But it's worth noting that, unlike annotation mode, there is no special processing priority here, and everything depends on the sequence you determine yourself. \
 That's why I recommend putting the teams above the inputs.
+
+You can read more about methods in the [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.core/-manual-handling-dsl/index.html) class documentation.
