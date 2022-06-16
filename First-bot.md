@@ -50,7 +50,7 @@ suspend fun main() {
                 message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
             }
         }
-     }
+}
 ```
 Even more than that, they can be easily combined:
 ```kotlin
@@ -64,13 +64,14 @@ suspend fun main() {
                 message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
             }
         }
-     }
+}
 ```
 Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot/blob/master/samples/poll/src/main/kotlin/com/github/vendelieu/samples/PollApplication.kt).
 
 Manual processing can be convenient for processing certain types of updates.
 
-It is also worth noting that if you define the same commands in the two modes, they can be processed several times.
+It is also worth noting that if you define the same commands in the two modes, they can be processed several times. \
+You can also read more in a dedicated [article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
 
 _All sources can be found in the folder with [examples](https://github.com/vendelieu/telegram-bot/tree/master/samples) - [Echo bot sample](https://github.com/vendelieu/telegram-bot/tree/master/samples/echo)_
 
