@@ -5,37 +5,36 @@ Depending on which building script you use, the following a few examples:
 
 ##### pom.xml
 ```xml
-<repositories>
-    <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-    </repository>
-</repositories>
+<repository>
+  <id>central</id>
+  <name>mavenCentral</name>
+  <url>https://repo1.maven.org/maven2</url>
+</repository>
 ```
 ##### gradle.build
 ```gradle
 repositories {
-    maven { url 'https://jitpack.io' }
+    mavenCentral()
 }
 ```
 
 ##### build.gradle.kts
 ```gradle
 repositories {
-    maven("https://jitpack.io")
+    mavenCentral()
 }
 ```
 
 ### Dependency
 Next you need to add the dependency itself, as parameter `tgbotVersion` in further examples use the latest version: 
-[![](https://jitpack.io/v/vendelieu/telegram-bot.svg)](https://jitpack.io/#vendelieu/telegram-bot) 
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/eu.vendeli/telegram-bot/badge.svg)](https://maven-badges.herokuapp.com/maven-central/eu.vendeli/telegram-bot)
 
-example: `com.github.vendelieu:telegram-bot:1.0.0`
+example: `eu.vendelieu:telegram-bot:1.0.0`
 
 ##### pom.xml
 ```xml
 <dependency>
-    <groupId>com.github.vendelieu</groupId>
+    <groupId>eu.vendeli</groupId>
     <artifactId>telegram-bot</artifactId>
     <version>$tgbotVersion</version>
 </dependency>
@@ -43,14 +42,14 @@ example: `com.github.vendelieu:telegram-bot:1.0.0`
 ##### gradle.build
 ```gradle
 dependencies {
-    implementation 'com.github.vendelieu:telegram-bot:$tgbotVersion'
+    implementation 'eu.vendelieu:telegram-bot:$tgbotVersion'
 }
 ```
 
 ##### build.gradle.kts
 ```gradle
 dependencies {
-    implementation("com.github.vendelieu:telegram-bot:$tgbotVersion")
+    implementation("eu.vendelieu:telegram-bot:$tgbotVersion")
 }
 ```
 
