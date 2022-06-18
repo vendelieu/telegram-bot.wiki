@@ -33,7 +33,7 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 The basic implementation of waiting inputs uses `synchronized(WeakHashMap<>)`\
 but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
-All you have to do is implement [`BotWaitingInput`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces/-bot-waiting-input/index.html) interface.
+All you have to do is implement [`BotWaitingInput`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-waiting-input/index.html) interface.
 
 ### Handling unhandled :)
 
@@ -101,11 +101,11 @@ The point is that these are internal library magic objects that are automaticall
 have been declared.\
 That is, if you need them, you can declare, and they will be transferred, if not, and there will be no problem.
 
-- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.types.internal/-processed-update/index.html) - current update processed by bot.
-- [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.types/-user/index.html) - user object, for those cases when we do not need to use all update, but only user to send him a message.
-- And finally [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot/-telegram-bot/index.html), this is the instance of the current bot required for sending actions.
+- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) - current update processed by bot.
+- [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-user/index.html) - user object, for those cases when we do not need to use all update, but only user to send him a message.
+- And finally [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/index.html), this is the instance of the current bot required for sending actions.
 
-It is also possible to add your own magic objects with [`MagicObject`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/com.github.vendelieu.tgbot.interfaces/-magic-object/index.html) interface:
+It is also possible to add your own magic objects with [`MagicObject`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-magic-object/index.html) interface:
 
 ```kotlin
 data class UserContext(val id: Long)
