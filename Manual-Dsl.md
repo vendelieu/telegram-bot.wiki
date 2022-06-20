@@ -75,6 +75,6 @@ suspend fun main() {
 }
 ```
 But it's worth noting that, unlike annotation mode, there is no special processing priority here, and everything depends on the sequence you determine yourself. \
-That's why I recommend putting the commands above the inputs.
+That's why I recommend putting the commands above the inputs, see [Updates handling article](https://github.com/vendelieu/telegram-bot/wiki/Updates-handling#how-things-work-inside).
 
 You can read more about methods in the [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) class documentation.
