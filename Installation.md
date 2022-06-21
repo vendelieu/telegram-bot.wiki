@@ -1,5 +1,5 @@
 ### Repository
-In order to add a library to your project, you will need to add a `Jitpack` repository.
+In order to add a library to your project, you will need to add a `MavenCentral` repository.
 
 Depending on which building script you use, the following a few examples:
 
