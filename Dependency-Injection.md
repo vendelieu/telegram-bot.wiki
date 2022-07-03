@@ -5,9 +5,7 @@ using your preferred mechanism and pass it on when initializing the bot.
 suspend fun main() {
     val bot = TelegramBot("BOT_TOKEN", "com.example.controllers", classManager = ClassManagerImpl())
 
-    bot.update.setListener {
-        handle(it)
-    }
+    bot.handleUpdates()
 }
 ```
 
