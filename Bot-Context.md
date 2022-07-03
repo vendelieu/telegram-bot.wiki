@@ -15,9 +15,7 @@ suspend fun main() {
     bot.userData = BotUserDataImpl()
     bot.chatData = BotChatDataImpl()
 
-    bot.update.setListener {
-        handle(it)
-    }
+    bot.handleUpdates()
 }
 
 @TelegramCommand(["/start"])
