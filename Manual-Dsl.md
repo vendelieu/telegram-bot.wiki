@@ -12,12 +12,12 @@ By way of example:
 suspend fun main() {
     val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
 
-    bot.update.setListener {
-        handle(it) {
-            onChosenInlineResult {result->
-                println("got a result ${result.resultId} from ${result.from}")
-            }
+    bot.handleUpdates() {
+        onChosenInlineResult {result->
+            println("got a result ${result.resultId} from ${result.from}")
         }
+    }
+
 }
 ```
 
@@ -31,15 +31,13 @@ See example:
 suspend fun main() {
     val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
 
-    bot.update.setListener {
-        handle(it) {
+    bot.handleUpdates() {
             // regular command
-            onCommand("/start") { params ->
-                message { "Hello" }.send(it.message!!.from!!.id, bot)
-            }
-            onCommand("""(red|green|blue)""".toRegex()) {
-                message { "you typed ${it.update.message?.text} color" }.send(it.message!!.from!!.id, bot)
-            }
+        onCommand("/start") { params ->
+            message { "Hello" }.send(it.message!!.from!!.id, bot)
+        }
+        onCommand("""(red|green|blue)""".toRegex()) {
+            message { "you typed ${it.update.message?.text} color" }.send(it.message!!.from!!.id, bot)
         }
     }
 }
@@ -59,17 +57,15 @@ It is also possible to use inputs through the familiar [`bot.input`](https://ven
 suspend fun main() {
     val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
 
-    bot.update.setListener {
-        handle(it) {
+    bot.handleUpdates() {
             // regular command
-            onCommand("/start") { params ->
-                val user = it.message!!.from!!.id
-                message { "Hello, what's your name?" }.send(user, bot)
-                bot.input?.set(user, "testInput")
-            }
-            onInput("testInput") {
-                message { "Hey, nice to meet you, ${it.message?.text}" }.send(it.message!!.from!!.id, bot)
-            }
+        onCommand("/start") { params ->
+            val user = it.message!!.from!!.id
+            message { "Hello, what's your name?" }.send(user, bot)
+            bot.input?.set(user, "testInput")
+        }
+        onInput("testInput") {
+            message { "Hey, nice to meet you, ${it.message?.text}" }.send(it.message!!.from!!.id, bot)
         }
     }
 }
