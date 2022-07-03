@@ -10,7 +10,7 @@ By way of example:
 
 ```kotlin
 suspend fun main() {
-    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
+    val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
         onChosenInlineResult {result->
@@ -29,7 +29,7 @@ See example:
 
 ```kotlin
 suspend fun main() {
-    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
+    val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
             // regular command
@@ -55,7 +55,7 @@ It is also possible to use inputs through the familiar [`bot.input`](https://ven
 
 ```kotlin
 suspend fun main() {
-    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
+    val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
             // regular command
