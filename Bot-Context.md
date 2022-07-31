@@ -18,13 +18,13 @@ suspend fun main() {
     bot.handleUpdates()
 }
 
-@TelegramCommand(["/start"])
+@CommandHandler(["/start"])
 suspend fun start(user: User, bot: TelegramBot) {
     bot.userData?.set(user.id, "test", "value") // now we can use it in any part of our code
     message { "Hello" }.send(to = user, via = bot)
 }
 
-@TelegramCommand(["/test"])
+@CommandHandler(["/test"])
 suspend fun test(user: User, bot: TelegramBot) {
     val testVal = bot.userData?.get(user.id, "test").toString()
     message { "stored value: $testVal" }.send(to = user, via = bot)
