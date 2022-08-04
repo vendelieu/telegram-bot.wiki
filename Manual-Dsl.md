@@ -13,11 +13,10 @@ suspend fun main() {
     val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
-        onChosenInlineResult {result->
-            println("got a result ${result.resultId} from ${result.from}")
+        onChosenInlineResult {
+            println("got a result ${data.resultId} from ${data.from}")
         }
     }
-
 }
 ```
 
@@ -33,11 +32,11 @@ suspend fun main() {
 
     bot.handleUpdates() {
             // regular command
-        onCommand("/start") { params ->
-            message { "Hello" }.send(it.message!!.from!!.id, bot)
+        onCommand("/start") {
+            message { "Hello" }.send(user, bot)
         }
         onCommand("""(red|green|blue)""".toRegex()) {
-            message { "you typed ${it.update.message?.text} color" }.send(it.message!!.from!!.id, bot)
+            message { "you typed ${update.message.text} color" }.send(user, bot)
         }
     }
 }
@@ -51,7 +50,7 @@ The latter implies a command divided by spaces and with additional parameters th
 If there is a value missing to the key in this mode, an empty string will be assigned.
 
 ### Inputs
-It is also possible to use inputs through the familiar [`bot.input`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/input.html) mechanism.
+It is also possible to use inputs through the familiar [`bot.inputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/input-listener.html) mechanism.
 
 ```kotlin
 suspend fun main() {
@@ -59,13 +58,12 @@ suspend fun main() {
 
     bot.handleUpdates() {
             // regular command
-        onCommand("/start") { params ->
-            val user = it.message!!.from!!.id
+        onCommand("/start") {
             message { "Hello, what's your name?" }.send(user, bot)
-            bot.input?.set(user, "testInput")
+            bot.inputListener.set(user.id, "testInput")
         }
         onInput("testInput") {
-            message { "Hey, nice to meet you, ${it.message?.text}" }.send(it.message!!.from!!.id, bot)
+            message { "Hey, nice to meet you, ${message.text}" }.send(user, bot)
         }
     }
 }
