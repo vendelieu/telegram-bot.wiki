@@ -4,7 +4,8 @@ Let's take a closer look at the processing.
 
 Updates in annotation mode are processed in a certain priority, which you can see in the image:
 
-![Priority](https://user-images.githubusercontent.com/3987067/173969478-d9bd620c-7533-4939-9c7a-282071542b85.png)
+![Handling Priority](https://user-images.githubusercontent.com/3987067/182906118-a51d5c4a-22fc-45fb-90a7-0d08a3fd9518.png)
+
 
 So even if the bot is in input listening mode, this will not prevent the user from switching to another command, \
 it also protects against getting the command through the input, i.e. when you listen for example to the username, and you get a `/start` command to input.
@@ -18,13 +19,13 @@ Let's look at it by examples
 Besides the usual commands, the library also provides an input waiting interface that can be used for multistep logic:
 
 ```kotlin
-@TelegramCommand(["/start"])
+@CommandHandler(["/start"])
 suspend fun start(user: User, bot: TelegramBot) {
     message { "Hello, please enter your name:" }.send(to = user, via = bot)
-    bot.input.set(user.id, "nameInputCatch")
+    bot.inputListener.set(user.id, "nameInputCatch")
 }
 
-@TelegramInput(["nameInputCatch"])
+@InputHandler(["nameInputCatch"])
 suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
     message { "My name is Adam, nice to meet you ${update.text}!" }.send(update.user, bot)
 }
@@ -33,14 +34,14 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 The basic implementation of waiting inputs uses `synchronized(WeakHashMap<>)`\
 but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
-All you have to do is implement [`BotWaitingInput`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-waiting-input/index.html) interface.
+All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-waiting-input/index.html) interface.
 
 ### Handling unhandled :)
 
 It is also possible to process updates that have not been processed by any command or input.
 
 ```kotlin
-@TelegramUnhandled
+@UnprocessedHandler
 suspend fun unhandledUpdates(user: User, bot: TelegramBot) {
     message { "The bot does not understand what you want him to do." }.send(user, bot)
 }
@@ -58,22 +59,22 @@ correctly.
 The correct target function for our command `greeting?name=Adam` would be this example:
 
 ```kotlin
-@TelegramCommand(["greeting"])
+@CommandHandler(["greeting"])
 suspend fun greeting(name: String, user: User, bot: TelegramBot) {
     message { "Hello, $name" }.send(to = user, via = bot)
 }
 ```
 
-or with `@TelegramParameter` annotation:
+or with `@CallbackParam` annotation:
 
 ```kotlin
-@TelegramCommand(["greeting"])
-suspend fun greeting(@TelegramParameter("name") anyParameterName: String, user: User, bot: TelegramBot) {
+@CommandHandler(["greeting"])
+suspend fun greeting(@CallbackParam("name") anyParameterName: String, user: User, bot: TelegramBot) {
     message { "Hello, $anyParameterName" }.send(to = user, via = bot)
 }
 ```
 
-The use of `@TelegramParameter` annotation is also very helpful\
+The use of `@CallbackParam` annotation is also very helpful\
 when you need to send a large amount of data because the Telegram API has a limit of 64 characters in the callback.
 
 So you can abbreviate the variable names in the callback itself and use clear readable names in the code.
