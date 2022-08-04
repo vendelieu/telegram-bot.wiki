@@ -34,7 +34,7 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 The basic implementation of waiting inputs uses `synchronized(WeakHashMap<>)`\
 but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
-All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-waiting-input/index.html) interface.
+All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
 
 ### Handling unhandled :)
 
