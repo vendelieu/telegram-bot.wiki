@@ -10,7 +10,7 @@ the data storage tools of your choice.
 To install, all you need to do is assign via TelegramBot:
 
 ```kotlin
-suspend fun main() {
+fun main() = runBlocking {
     val bot = TelegramBot("BOT_TOKEN", "com.example.controllers")
     bot.userData = BotUserDataImpl()
     bot.chatData = BotChatDataImpl()
