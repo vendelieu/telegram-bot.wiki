@@ -2,7 +2,7 @@ Also, if you want to use some libraries for [Dependency Injection](https://en.wi
 using your preferred mechanism and pass it on when initializing the bot.
 
 ```kotlin
-suspend fun main() {
+fun main() = runBlocking {
     val bot = TelegramBot("BOT_TOKEN", "com.example.controllers", classManager = ClassManagerImpl())
 
     bot.handleUpdates()
@@ -10,12 +10,3 @@ suspend fun main() {
 ```
 
 [`ClassManagerImpl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-class-manager-impl/index.html) is used by default.
-
-Which uses the following mechanism:
-
-```kotlin
-class ClassManagerImpl : ClassManager {
-    override fun getInstance(clazz: Class<*>, vararg initParams: Any?) Any =
-        clazz.declaredConstructors.first().newInstance(initParams)
-}
-```
