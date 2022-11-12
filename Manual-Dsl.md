@@ -27,7 +27,7 @@ It is also possible to process both `commands` and `inputs`, and in contrast to 
 See example:
 
 ```kotlin
-suspend fun main() {
+fun main() = runBlocking {
     val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
@@ -53,7 +53,7 @@ If there is a value missing to the key in this mode, an empty string will be ass
 It is also possible to use inputs through the familiar [`bot.inputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/input-listener.html) mechanism.
 
 ```kotlin
-suspend fun main() {
+fun main() = runBlocking {
     val bot = TelegramBot("BOT_TOKEN")
 
     bot.handleUpdates() {
