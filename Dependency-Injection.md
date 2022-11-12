@@ -3,7 +3,9 @@ using your preferred mechanism and pass it on when initializing the bot.
 
 ```kotlin
 fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN", "com.example.controllers", classManager = ClassManagerImpl())
+    val bot = TelegramBot("BOT_TOKEN", "com.example.controllers") {
+        classManager = ClassManagerImpl()
+    }
 
     bot.handleUpdates()
 }
