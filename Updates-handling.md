@@ -53,7 +53,7 @@ With the callback you can pass data in the format query parameters, \
 e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
 in the format of key=value with `&` separator.
 
-you must use the parameter name in the target function or use the `@TelegramParameter` annotation to pass the data
+you must use the parameter name in the target function or use the `@CallbackParam` annotation to pass the data
 correctly.
 
 The correct target function for our command `greeting?name=Adam` would be this example:
