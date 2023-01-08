@@ -13,7 +13,8 @@ For example, [exception handling](https://github.com/vendelieu/telegram-bot_temp
 
 ## Mirroring.
 The approach used to create the methods of the library interface implies the maximum mirroring to the [`Telegram Bot Api`](https://core.telegram.org/bots/api), which allows you to not get hung up on understanding the methods of the library itself, but simply use the api as is.
-#### The only important note is that methods that start with `send*` omit this word because of the library syntax, so as not to lead to tautology, like with `sendMessage`, which without this approach would look like `sendMessage { "text" }.send(telegramId, bot)` in the library interface, too verbose.
+
+**The only important note is that methods that start with `send*` omit this word because of the library syntax, so as not to lead to tautology, like with `sendMessage`, which without this approach would look like `sendMessage { "text" }.send(telegramId, bot)` in the library interface, too verbose.**
 
 ## Data consistency.
 All of the optional parameters are placed in additional sections and marked as `nullable` accordingly.
