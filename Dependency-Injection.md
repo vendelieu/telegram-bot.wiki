@@ -11,4 +11,4 @@ fun main() = runBlocking {
 }
 ```
 
-[`ClassManagerImpl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-class-manager-impl/index.html) is used by default.
+[`ClassManagerImpl`](https://github.com/vendelieu/telegram-bot/blob/master/telegram-bot/src/main/kotlin/eu/vendeli/tgbot/core/ClassManagerImpl.kt) is used by default.
