@@ -31,7 +31,7 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 }
 ```
 
-The basic implementation of waiting inputs uses `synchronized(WeakHashMap<>)`\
+The basic implementation of waiting inputs uses `ConcurrentHashMap<String, String>`\
 but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
 All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
@@ -83,12 +83,12 @@ So you can abbreviate the variable names in the callback itself and use clear re
 
 Values passed through the callback can only be of certain java base types as:
 
-- String
-- Integer
-- Long
-- Short
-- Float
-- Double
+- `String`
+- `Integer`
+- `Long`
+- `Short`
+- `Float`
+- `Doublev
 
 If a parameter was declared as a certain type, but the past value does not match, then `null` will be passed.
 
@@ -122,3 +122,46 @@ bot.addMagicObject(UserContext::class.java) {
     }
 }
 ```
+
+## Manual handling
+
+The examples above mostly used the annotation processing method, but there are also other ways to process.
+
+You are free to choose in which way you want to handle updates manually or annotation or even both.
+
+For manual mode you can use [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) for this.
+
+See also related [article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN")
+
+    bot.handleUpdates {
+         onMessage {
+             message { data.message?.text ?: "" }.send(data.message?.from!!, bot)
+         }
+   }
+}
+```
+Even more than that, they can be easily combined:
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
+
+    bot.update.setListener {
+        handle(it) // Here we send the update for annotation processing.
+        handle(it) { // Here we manually process it afterwards.
+            onMessage {
+                message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
+            }
+        }
+}
+```
+Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot_template/blob/poll/src/main/kotlin/com/example/poll/PollApplication.kt).
+
+Manual processing can be convenient for processing certain types of updates.
+
+It is also worth noting that if you define the same commands in the two modes, they can be processed several times. 
+
+The processing will be done in the order in which the handlers are defined.
