@@ -11,22 +11,25 @@ To install, all you need to do is assign via TelegramBot:
 
 ```kotlin
 fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN", "com.example.controllers")
-    bot.userData = BotUserDataImpl()
-    bot.chatData = BotChatDataImpl()
+    val bot = TelegramBot("BOT_TOKEN", "com.example.controllers") {
+      context {
+        userData = BotUserDataImpl()
+        chatData = BotChatDataImpl()
+      }
+    }
 
     bot.handleUpdates()
 }
 
 @CommandHandler(["/start"])
 suspend fun start(user: User, bot: TelegramBot) {
-    bot.userData?.set(user.id, "test", "value") // now we can use it in any part of our code
+    bot.userData.set(user.id, "test", "value") // now we can use it in any part of our code
     message { "Hello" }.send(to = user, via = bot)
 }
 
 @CommandHandler(["/test"])
 suspend fun test(user: User, bot: TelegramBot) {
-    val testVal = bot.userData?.get(user.id, "test").toString()
+    val testVal = bot.userData.get<String>(user.id, "test")
     message { "stored value: $testVal" }.send(to = user, via = bot)
 }
 ```
