@@ -12,10 +12,10 @@ To install, all you need to do is assign via TelegramBot:
 ```kotlin
 fun main() = runBlocking {
     val bot = TelegramBot("BOT_TOKEN", "com.example.controllers") {
-      context {
-        userData = BotUserDataImpl()
-        chatData = BotChatDataImpl()
-      }
+        context {
+          userData = BotUserDataImpl()
+          chatData = BotChatDataImpl()
+        }
     }
 
     bot.handleUpdates()
