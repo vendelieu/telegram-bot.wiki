@@ -88,7 +88,7 @@ Values passed through the callback can only be of certain java base types as:
 - `Long`
 - `Short`
 - `Float`
-- `Doublev
+- `Double`
 
 If a parameter was declared as a certain type, but the past value does not match, then `null` will be passed.
 
