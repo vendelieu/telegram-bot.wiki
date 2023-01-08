@@ -35,46 +35,6 @@ You can also instantiate the actions directly if that's more comfortable for you
 
 You can read more about `Actions` and their hierarchy in the appropriate [section](https://github.com/vendelieu/telegram-bot/wiki/Actions).
 
-## Manual handling
-
-It are free to choose in which way you want to handle updates manually or annotation or even both.
-
-You can use [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) for this.
-
-```kotlin
-fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN")
-
-    bot.handleUpdates {
-        handle(it) {
-            onMessage {
-                message { data.message?.text ?: "" }.send(data.message!!.from!!, bot)
-            }
-        }
-   }
-}
-```
-Even more than that, they can be easily combined:
-```kotlin
-fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
-
-    bot.update.setListener {
-        handle(it) // Here we send the update for annotation processing.
-        handle(it) { // Here we manually process it afterwards.
-            onMessage {
-                message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
-            }
-        }
-}
-```
-Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot/blob/master/samples/poll/src/main/kotlin/com/github/vendelieu/samples/PollApplication.kt).
-
-Manual processing can be convenient for processing certain types of updates.
-
-It is also worth noting that if you define the same commands in the two modes, they can be processed several times. \
-You can also read more in a dedicated [article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
-
 _All sources can be found in the template repository with [examples](https://github.com/vendelieu/telegram-bot_template) - [Echo bot sample](https://github.com/vendelieu/telegram-bot_template/tree/echo)_
 
 ## See also
