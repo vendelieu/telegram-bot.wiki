@@ -38,20 +38,7 @@ message{ "*Test*" }.options {
 
 ### Inline buttons builder
 
-Also, for inline buttons, there is a handy markup build interface.
-
-```kotlin
-inlineKeyboardMarkup {
-    "name" callback "callbackData"         //---\
-    "buttonName" url "https://google.com"  //--- these two buttons will be in the same row.
-    newLine() // or br()
-    "otherButton" webAppInfo "data"       // this will be in other row
-
-    // you can also use a different style within the builder:
-    callbackData("buttonName") { "callbackData" }
-}
-```
-You can also look at other Builder methods [here](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils/-inline-keyboard-markup-builder/index.html) in functions section.
+Also, for inline/reply markup, there is a handy markup builder interfaces, see [Markup builders](https://github.com/vendelieu/telegram-bot/wiki/Markup-builders) article.
 
 But it also does not prevent you from manually building a markup:
 
