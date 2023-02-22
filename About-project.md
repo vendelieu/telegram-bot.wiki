@@ -19,7 +19,7 @@ The approach used to create the methods of the library interface implies the max
 so as not to lead to tautology, like with `sendMessage`, which without this approach would look like `sendMessage { "text" }.send(telegramId, bot)` in the library interface, too verbose.**
 
 ## Data consistency.
-All of the optional parameters are placed in additional sections and marked as `nullable` accordingly.
+All of the optional parameters are placed in additional sections and/or marked as `nullable` accordingly.
 
 ## Asynchronous
 
