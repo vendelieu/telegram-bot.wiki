@@ -36,6 +36,21 @@ but for custom use we still recommend you to use your own implementation of stor
 (redis/caffeine/etc.).\
 All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
 
+### Handling updates by its type
+
+It is also possible to process updates by type, so if a certain type of update arrives, it can be handled separately.
+
+Note that processing by type is done outside of the order of other actions and is done before them.
+
+Here's example:
+
+```kotlin
+@UpdateHandler([UpdateType.MESSAGE])
+suspend fun handleAllMessages(update: ProcessedUpdate, bot: TelegramBot) {
+    message { "Hello" }.send(update.user, bot)
+}
+```
+
 ### Handling unhandled :)
 
 It is also possible to process updates that have not been processed by any command or input.
@@ -52,6 +67,8 @@ suspend fun unhandledUpdates(user: User, bot: TelegramBot) {
 With the callback you can pass data in the format query parameters, \
 e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
 in the format of key=value with `&` separator.
+
+It also possible to change command processing format and its delimiters in configuration.
 
 you must use the parameter name in the target function or use the `@CallbackParam` annotation to pass the data
 correctly.
@@ -76,6 +93,7 @@ suspend fun greeting(@CallbackParam("name") anyParameterName: String, user: User
 
 The use of `@CallbackParam` annotation is also very helpful\
 when you need to send a large amount of data because the Telegram API has a limit of 64 characters in the callback.
+And also it can be used for catching unnamed parameters which passes by 'param_n' pattern, where n is its ordinal.
 
 So you can abbreviate the variable names in the callback itself and use clear readable names in the code.
 
