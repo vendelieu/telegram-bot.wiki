@@ -64,6 +64,18 @@ message{ "Test \$hello" }.markup {
 }.send(user, bot)
 ```
 
+### Contextual entities.
+
+Entities can also be added through the context of some constructs, they are labeled with a specific [EntitiesContextBuilder](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils.builders/-entities-context-builder/index.html) interface, it is also present in the caption feature.
+
+Example usage:
+
+```kotlin
+message { "usual text " - bold { "this is bold text" } - " continue usual" }.send(user, bot)
+```
+
+All kinds of [entity types](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-entity-type/index.html?query=enum%20EntityType%20:%20Enum%3CEntityType%3E) are supported.
+
 ## Caption
 Also, the `caption` method can be used to add captions to media files.
 
