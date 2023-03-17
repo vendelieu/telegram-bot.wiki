@@ -1,3 +1,4 @@
+# Contributing testing tips
 # Env variables
 
 For the tests to work properly, you need to add some parameters to the environment, which can be done through the Intellij Idea settings.
