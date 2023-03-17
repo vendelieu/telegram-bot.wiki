@@ -36,7 +36,7 @@ message{ "*Test*" }.options {
 }.send(user, bot)
 ```
 
-### Inline buttons builder
+### Buttons builder
 
 Also, for inline/reply markup, there is a handy markup builder interfaces, see [Markup builders](https://github.com/vendelieu/telegram-bot/wiki/Markup-builders) article.
 
