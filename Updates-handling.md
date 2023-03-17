@@ -32,7 +32,7 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 ```
 
 The basic implementation of waiting inputs uses `ConcurrentHashMap<String, String>`\
-but for custom use we still recommend you to use your own implementation of storage based on your preferred tools
+but for custom you can use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
 All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
 
@@ -70,7 +70,7 @@ in the format of key=value with `&` separator.
 
 It also possible to change command processing format and its delimiters in configuration.
 
-you must use the parameter name in the target function or use the `@CallbackParam` annotation to pass the data
+you must use the parameter name in the target function or use the `@ParamMapping` annotation to pass the data
 correctly.
 
 The correct target function for our command `greeting?name=Adam` would be this example:
@@ -82,16 +82,16 @@ suspend fun greeting(name: String, user: User, bot: TelegramBot) {
 }
 ```
 
-or with `@CallbackParam` annotation:
+or with `@ParamMapping` annotation:
 
 ```kotlin
 @CommandHandler(["greeting"])
-suspend fun greeting(@CallbackParam("name") anyParameterName: String, user: User, bot: TelegramBot) {
+suspend fun greeting(@ParamMapping("name") anyParameterName: String, user: User, bot: TelegramBot) {
     message { "Hello, $anyParameterName" }.send(to = user, via = bot)
 }
 ```
 
-The use of `@CallbackParam` annotation is also very helpful\
+The use of `@ParamMapping` annotation is also very helpful\
 when you need to send a large amount of data because the Telegram API has a limit of 64 characters in the callback.
 And also it can be used for catching unnamed parameters which passes by 'param_n' pattern, where n is its ordinal.
 
