@@ -43,11 +43,7 @@ fun main() = runBlocking {
 ```
 
 In the context of the `onCommand` function, parameters in the format `Map<String, String>` are passed, \
-parsed appropriately specified in the parameter [`argsParsingMode`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/args-parsing-mode.html). 
-
-Two formats are supported - [`ArgsMode.Query`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/-args-mode/-query/index.html), [`ArgsMode.SpaceKeyValue`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/-args-mode/-space-key-value/index.html). \
-The latter implies a command divided by spaces and with additional parameters that are also separated by spaces. \
-If there is a value missing to the key in this mode, an empty string will be assigned.
+parsed appropriately specified in configuration. 
 
 ### Inputs
 It is also possible to use inputs through the familiar [`bot.inputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/input-listener.html) mechanism.
