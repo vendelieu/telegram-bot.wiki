@@ -36,6 +36,8 @@ but for custom you can use your own implementation of storage based on your pref
 (redis/caffeine/etc.).\
 All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
 
+The difference between the command and the input in the library context is that the presence of the command is checked in the message/callback and the presence of the input point is checked in the user context and the input is respectively sent to the targeting function as an update (i.e. can be used to handle any kind of update).
+
 ### Handling updates by its type
 
 It is also possible to process updates by type, so if a certain type of update arrives, it can be handled separately.
