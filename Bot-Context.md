@@ -1,10 +1,10 @@
-The bot can also provide the ability to remember some data through the [`BotUserData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-chat-data/index.html) and [`BotChatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-user-data/index.html) interfaces.
+The bot can also provide the ability to remember some data through the [`UserData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-chat-data/index.html) and [`ChatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-user-data/index.html) interfaces.
 
 - [`userData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/user-data.html) is a user-level cache.
 - [`chatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/chat-data.html) is a class-level cache, i.e. the cache will be stored until the user moves to a command or input that is in a
   different class. (in manual mode it will work like as user data)
 
-These tools are not provided by default, but can be implemented through [`BotUserData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-chat-data/index.html) and [`BotChatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-user-data/index.html) interfaces using
+These tools are not provided by default, but can be implemented through [`UserData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-chat-data/index.html) and [`ChatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-user-data/index.html) interfaces using
 the data storage tools of your choice.
 
 To install, all you need to do is assign via TelegramBot:
