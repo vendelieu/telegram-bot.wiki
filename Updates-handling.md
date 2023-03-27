@@ -68,6 +68,9 @@ suspend fun unhandledUpdates(user: User, bot: TelegramBot) {
 
 As described in the [about article](https://github.com/vendelieu/telegram-bot/wiki/About-project#commands), callbacks and commands count as one entity by default, so the processing is done by the same mechanism.
 
+(But if you want to have separate processing, the `@CommandHandler` annotation has a [`scope`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-command-handler/scope.html) parameter that you can isolate through.)
+
+
 With the callback you can pass data in the format query parameters, \
 e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
 in the format of key=value with `&` separator.
