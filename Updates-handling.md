@@ -1,4 +1,4 @@
-# How things work inside?
+# Annotation mode
 
 Let's take a closer look at the processing.
 
@@ -10,11 +10,11 @@ Updates in annotation mode are processed in a certain priority, which you can se
 So even if the bot is in input listening mode, this will not prevent the user from switching to another command, \
 it also protects against getting the command through the input, i.e. when you listen for example to the username, and you get a `/start` command to input.
 
-# And what interesting things do we see outside?
+## And what interaction mechanisms are provided?
 
 Let's look at it by examples
 
-### Input waiting
+### Input listening
 
 Besides the usual commands, the library also provides an input waiting interface that can be used for multistep logic:
 
@@ -34,7 +34,7 @@ suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
 The basic implementation of waiting inputs uses `ConcurrentHashMap<String, String>`\
 but for custom you can use your own implementation of storage based on your preferred tools
 (redis/caffeine/etc.).\
-All you have to do is implement [`BotInputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-bot-input-listener/index.html) interface.
+All you have to do is implement [`InputListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-input-listener/index.html) interface.
 
 The difference between the command and the input in the library context is that the presence of the command is checked in the message/callback and the presence of the input point is checked in the user context and the input is respectively sent to the targeting function as an update (i.e. can be used to handle any kind of update).
 
@@ -65,6 +65,8 @@ suspend fun unhandledUpdates(user: User, bot: TelegramBot) {
 ```
 
 ### Callback processing
+
+As described in the [about article](https://github.com/vendelieu/telegram-bot/wiki/About-project#commands), callbacks and commands count as one entity by default, so the processing is done by the same mechanism.
 
 With the callback you can pass data in the format query parameters, \
 e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
@@ -143,15 +145,15 @@ bot.addMagicObject(UserContext::class.java) {
 }
 ```
 
-## Manual handling
+# Manual handling
+
+You can read more about manual processing in a [related article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
 
 The examples above mostly used the annotation processing method, but there are also other ways to process.
 
 You are free to choose in which way you want to handle updates manually or annotation or even both.
 
 For manual mode you can use [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) for this.
-
-See also related [article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
 
 ```kotlin
 fun main() = runBlocking {
@@ -179,8 +181,6 @@ fun main() = runBlocking {
 }
 ```
 Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot_template/blob/poll/src/main/kotlin/com/example/poll/PollApplication.kt).
-
-Manual processing can be convenient for processing certain types of updates.
 
 It is also worth noting that if you define the same commands in the two modes, they can be processed several times. 
 
