@@ -29,13 +29,13 @@ val bot = TelegramBot(ConfigLoaderImpl)
 
 By default this constructor uses [`EnvConfigLoader`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-env-config-loader/index.html) which gets the configuration via environment parameters.
 
-i.e. you can just call a TelegramBot.
+i.e. you can just call a TelegramBot:
 
 ```kotlin
 val bot = TelegramBot()
 ```
 
-and the parameters will be picked up from the environment by such parameters:
+and configuration will be picked up from the environment by such parameters:
 
 ```
 TGBOT_TOKEN
