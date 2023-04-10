@@ -21,13 +21,12 @@ Select Gradle/Kotest and add variables
 
 The following parameters are required for complete tests
 
-![image](https://user-images.githubusercontent.com/3987067/210160222-9655f75e-96c0-49f6-95d6-212e6d057572.png)
+![image](https://user-images.githubusercontent.com/3987067/230980498-02067676-3242-4ddc-b1bb-f8c1120620fb.png)
 
 these settings will not be sent anywhere from your computer.
 
 # Parameters
 
 * BOT_TOKEN - token that you get after registering a bot through [@BotFather](https://t.me/BotFather).
-* BOT_ID - the first part of your token received #########:XxXxxxXxxxxXXXx ( part before : )
 * TELEGRAM_ID - Your Telegram ID, it can be found out e.g. through a [bot](https://t.me/my_id_bot)
  (note that in order for everything to be successful, you need to start a dialog with the created bot (e.g. send the command /start))
