@@ -9,9 +9,9 @@ There are also two approaches to configuring the bot:
 val bot = TelegramBot("BOT_TOKEN") {
   inputListener = RedisInputListenerImpl()
   classManager = KoinClassManagerImpl()
-    logging {
-        botLogLevel = Level.DEBUG
-    }
+  logging {
+      botLogLevel = Level.DEBUG
+  }
 }
 // ...
 ```
