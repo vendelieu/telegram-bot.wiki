@@ -4,6 +4,6 @@ which, in turn, are wrapped in the form of [`message()`](https://vendelieu.githu
 
 ![Actions (3)](https://user-images.githubusercontent.com/3987067/173958841-931a295d-297b-4039-89e6-671001e31bf3.png)
 
-Each `TgAction` may be able of having its own possible methods, depending on the available [`Features`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.features/-features/index.html).
+Each `TgAction` may be able of having its own possible methods, depending on the available [`Features`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.features/-feature/index.html).
 
 You can read more in the [Features section](https://github.com/vendelieu/telegram-bot/wiki/Features).
