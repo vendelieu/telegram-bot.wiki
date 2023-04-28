@@ -25,7 +25,7 @@ If needed inside there is always the original [`update`](https://vendelieu.githu
 
 # Dependency injection
 
-The library uses basic mechanism to initialize classes where your update processing methods are annotated with the provided annotations.
+The library uses simple mechanism to initialize classes where your update processing methods are annotated with the provided annotations.
 
 [`ClassManagerImpl`](https://github.com/vendelieu/telegram-bot/blob/master/telegram-bot/src/main/kotlin/eu/vendeli/tgbot/core/ClassManagerImpl.kt) is used by default to invoke annotated methods.
 
