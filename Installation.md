@@ -42,14 +42,14 @@ example: `eu.vendelieu:telegram-bot:1.0.0`
 ##### gradle.build
 ```gradle
 dependencies {
-    implementation 'eu.vendelieu:telegram-bot:$tgbotVersion'
+    implementation 'eu.vendelieu:telegram-bot:x.y.z'
 }
 ```
 
 ##### build.gradle.kts
 ```gradle
 dependencies {
-    implementation("eu.vendelieu:telegram-bot:$tgbotVersion")
+    implementation("eu.vendelieu:telegram-bot:x.y.z")
 }
 ```
 
