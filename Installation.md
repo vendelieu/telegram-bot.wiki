@@ -26,8 +26,8 @@ repositories {
 ```
 
 ### Dependency
-Next you need to add the dependency itself, as parameter `tgbotVersion` in further examples use the latest version: 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/eu.vendeli/telegram-bot/badge.svg)](https://maven-badges.herokuapp.com/maven-central/eu.vendeli/telegram-bot)
+Next you need to add the dependency itself, last version should be used instead of x.y.z: 
+[![Maven Central](https://img.shields.io/maven-central/v/eu.vendeli/telegram-bot?style=flat&label=Maven&logo=apache-maven)](https://search.maven.org/artifact/eu.vendeli/telegram-bot)
 
 example: `eu.vendelieu:telegram-bot:1.0.0`
 
@@ -36,7 +36,7 @@ example: `eu.vendelieu:telegram-bot:1.0.0`
 <dependency>
     <groupId>eu.vendeli</groupId>
     <artifactId>telegram-bot</artifactId>
-    <version>$tgbotVersion</version>
+    <version>x.y.z</version>
 </dependency>
 ```
 ##### gradle.build
