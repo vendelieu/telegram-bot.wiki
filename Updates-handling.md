@@ -11,6 +11,8 @@ Updates in annotation mode are processed in a certain priority, which you can se
 So even if the bot is in input listening mode, this will not prevent the user from switching to another command, \
 it also protects against getting the command through the input, i.e. when you listen for example to the username, and you get a `/start` command to input.
 
+and `UpdateHandler`, which is handled independently of other events and in parallel.
+
 ## And what interaction mechanisms are provided?
 
 Let's look at it by examples
