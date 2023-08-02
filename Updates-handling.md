@@ -4,8 +4,9 @@ Let's take a closer look at the processing.
 
 Updates in annotation mode are processed in a certain priority, which you can see in the image:
 
-![Handling Priority](https://user-images.githubusercontent.com/3987067/182906118-a51d5c4a-22fc-45fb-90a7-0d08a3fd9518.png)
-
+<p align="center">
+    <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/826ff3a8-af0f-4d77-9774-8316b5d25234" alt="Handling priority" />
+</p>
 
 So even if the bot is in input listening mode, this will not prevent the user from switching to another command, \
 it also protects against getting the command through the input, i.e. when you listen for example to the username, and you get a `/start` command to input.
