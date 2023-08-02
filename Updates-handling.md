@@ -118,7 +118,7 @@ Values passed through the callback can only be of certain java base types as:
 
 If a parameter was declared as a certain type, but the past value does not match, then `null` will be passed.
 
-### Magical objects
+### Autowiring objects
 
 After explaining the process of transferring data through the callback, a reasonable question may arise, \
 what are the objects `User`, `TelegramBot`, `ProcessedUpdate` and how do they get to the target function\
