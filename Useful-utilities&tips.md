@@ -84,3 +84,8 @@ fun main() = runBlocking {
     }
 }
 ```
+
+# Deeplink handling
+
+If you use the deeplink mechanism, then the library provides a special mechanism for processing them, and the code passed to the bot via deeplink will be forwarded as a parameter to a specified start command with a parameter named `deepLink`.
+
