@@ -22,7 +22,7 @@ suspend fun main() {
 
 ## Commands and Inputs
 
-It is also possible to process both `commands` and `inputs`, and in contrast to working through annotations, there is support for regex commands.
+It is also possible to process both `commands` and `inputs`.
 
 See example:
 
