@@ -29,8 +29,8 @@ suspend fun start(user: User, bot: TelegramBot) {
 }
 
 @InputHandler(["nameInputCatch"])
-suspend fun nameInputCatch(update: ProcessedUpdate, bot: TelegramBot) {
-    message { "My name is Adam, nice to meet you ${update.text}!" }.send(update.user, bot)
+suspend fun nameInputCatch(update: ProcessedUpdate, user: User, bot: TelegramBot) {
+    message { "My name is Adam, nice to meet you ${update.text}!" }.send(user, bot)
 }
 ```
 
@@ -51,8 +51,8 @@ Here's example:
 
 ```kotlin
 @UpdateHandler([UpdateType.MESSAGE])
-suspend fun handleAllMessages(update: ProcessedUpdate, bot: TelegramBot) {
-    message { "Hello" }.send(update.user, bot)
+suspend fun handleAllMessages(update: MessageUpdate, user: User, bot: TelegramBot) {
+    message { "Hello" }.send(user, bot)
 }
 ```
 
@@ -130,7 +130,7 @@ The point is that these are internal library autowiring objects that are automat
 have been declared.\
 That is, if you need them, you can declare, and they will be transferred, if not, and there will be no problem.
 
-- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) - current update processed by bot.
+- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) - current update processed by bot ([`MessageUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-message-update/index.html), [`CallbackQueryUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-callback-query-update/index.html) works either).
 - [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-user/index.html) - user object, for those cases when we do not need to use all update, but only user to send him a message.
 - And finally [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/index.html), this is the instance of the current bot required for sending actions.
 
