@@ -49,10 +49,8 @@ See the builder [documentation](https://vendelieu.github.io/telegram-bot/-telegr
 If you do not understand where to put the interface, the final version should look something like this:
 
 ```kotlin
-message { "text" }.markup {
-  replyKeyboardMarkup { // or inline version
-    + "Menu button"
-  }
+message { "text" }.replyKeyboardMarkup { // or inline version
+  + "Menu button"
 }.send(to = user, via = bot)
 ```
 
