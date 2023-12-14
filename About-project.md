@@ -33,7 +33,7 @@ In fact, the concept of commands in the interface of the library is slightly dif
 
 Because in essence callback queries act as the same entity.
 
-So responding to surprise that you didn't find a `CallbackQueryHandler` or something similar, feel free to use `CommandHandler` for those tasks.
+So responding to surprise that you didn't find a `CallbackQueryHandler` or something similar, feel free to use `CommandHandler` for those tasks. (but if you need to separate you can use commandhandler with different scope parameter)
 
 ## See also
 * [Installation](https://github.com/vendelieu/telegram-bot/wiki/Installation)
