@@ -56,7 +56,7 @@ fun main() = runBlocking {
             // regular command
         onCommand("/start") {
             message { "Hello, what's your name?" }.send(user, bot)
-            bot.inputListener.set(user.id, "testInput")
+            bot.inputListener[user] = "testInput"
         }
         onInput("testInput") {
             message { "Hey, nice to meet you, ${message.text}" }.send(user, bot)
