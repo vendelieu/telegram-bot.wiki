@@ -26,7 +26,7 @@ Besides the usual commands, the library also provides an input waiting interface
 @CommandHandler(["/start"])
 suspend fun start(user: User, bot: TelegramBot) {
     message { "Hello, please enter your name:" }.send(to = user, via = bot)
-    bot.inputListener.set(user.id, "nameInputCatch")
+    bot.inputListener[user] = "nameInputCatch"
 }
 
 @InputHandler(["nameInputCatch"])
