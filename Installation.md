@@ -52,6 +52,10 @@ dependencies {
 
 ##### build.gradle.kts
 ```gradle
+plugins {
+    id("com.google.devtools.ksp") version "1.9.22-1.0.16" // or another appropriate version
+}
+
 dependencies {
     implementation("eu.vendelieu:telegram-bot:x.y.z")
     ksp("eu.vendeli:ksp:x.y.z")
