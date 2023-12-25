@@ -1,3 +1,96 @@
+# Processors
+
+Before we discuss the processing itself, let's talk about the processors, there are two kinds of them [`ReflectionUpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-reflection-update-handler/index.html) and [`CodegenUpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-codegen-update-handler/index.html).
+
+Processors have their own specific nuances, let's discuss them:
+
+## Codegen handler
+
+if you connect ksp plugin
+
+```gradle
+plugins {
+    // ...
+    id("com.google.devtools.ksp") version "1.9.22-1.0.16" // or another more suitable version
+}
+```
+
+and specify codgen-processor dependency with lib dependency itself
+
+```gradle
+dependencies {
+    // ...
+    implementation("eu.vendeli:telegram-bot:x.y.z")
+    ksp("eu.vendeli:ksp:x.y.z")
+}
+
+```
+
+actions will be collected in compile time, also uniqueness of commands takes into account the type of update, i.e. you can have different command for different types of updates, unlike reflection handler.
+
+Also for this processor it is not necessary to specify a package to search for actions.
+
+If you want to limit the area in which the package will be searched, you can pass a parameter to ksp:
+
+```gradle
+ksp {
+    arg("package", "com.example.mybot")
+}
+```
+
+note in such a case, in order for the collected actions to be processed correctly, you must also specify the package in the instance itself.
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN", "com.example.mybot")
+
+    bot.handleUpdates()
+    // start long-polling listener
+}
+```
+
+
+this condition is added to be able to run multiple bot instances, to specify different packages you need to specify them via `;`
+
+
+```gradle
+ksp {
+    arg("package", "com.example.mybot;com.example.mybot2")
+}
+```
+
+### AutoWiring objects
+
+also to add autowiring objects you need to declare somewhere a `class`/`object` that implements the interface [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html), also you need to annotate it with [`@Injectable`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-injectable/index.html), instead of passing it to the bot.
+
+
+## Reflection processor
+
+Unless you add the ksp plugin and specify a dependency-processor as described above, the bot will use processing via `Reflection`.
+
+The specificity of the processor is that it uses reflection to prepare method parameters and also their invocation.
+
+Also as described above, the command scope is used only to limit one unique action.
+
+### Autowiring
+
+To be able to automatically pass an object to your action you also need to implement the [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html) interface and add it via a bot:
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN", "com.example.mybot")
+
+    bot.addAutowiringObject(YourClass::class.java) {
+        Autowiring { update, bot -> 
+            YourClass() // there you need to declare how to get specified object
+        }
+    }
+
+    bot.handleUpdates()
+    // start long-polling listener
+}
+```
+
 # Annotation mode
 
 Let's take a closer look at the processing.
