@@ -1,34 +1,6 @@
-# Processors
-
-Before we discuss the processing itself, let's talk about the processors, there are two kinds of them [`ReflectionUpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-reflection-update-handler/index.html) and [`CodegenUpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-codegen-update-handler/index.html).
-
-Processors have their own specific nuances, let's discuss them:
-
-## Codegen handler
-
-if you connect ksp plugin
-
-```gradle
-plugins {
-    // ...
-    id("com.google.devtools.ksp") version "1.9.22-1.0.16" // or another more suitable version
-}
-```
-
-and specify codgen-processor dependency with lib dependency itself
-
-```gradle
-dependencies {
-    // ...
-    implementation("eu.vendeli:telegram-bot:x.y.z")
-    ksp("eu.vendeli:ksp:x.y.z")
-}
-
-```
+# Actions collecting
 
 actions will be collected in compile time, also uniqueness of commands takes into account the type of update, i.e. you can have different command for different types of updates, unlike reflection handler.
-
-Also for this processor it is not necessary to specify a package to search for actions.
 
 If you want to limit the area in which the package will be searched, you can pass a parameter to ksp:
 
@@ -59,37 +31,6 @@ ksp {
 }
 ```
 
-### AutoWiring objects
-
-also to add autowiring objects you need to declare somewhere a `class`/`object` that implements the interface [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html), also you need to annotate it with [`@Injectable`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-injectable/index.html), instead of passing it to the bot.
-
-
-## Reflection processor
-
-Unless you add the ksp plugin and specify a dependency-processor as described above, the bot will use processing via `Reflection`.
-
-The specificity of the processor is that it uses reflection to prepare method parameters and also their invocation.
-
-Also as described above, the command scope is used only to limit one unique action.
-
-### Autowiring
-
-To be able to automatically pass an object to your action you also need to implement the [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html) interface and add it via a bot:
-
-```kotlin
-fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN", "com.example.mybot")
-
-    bot.addAutowiringObject(YourClass::class.java) {
-        Autowiring { update, bot -> 
-            YourClass() // there you need to declare how to get specified object
-        }
-    }
-
-    bot.handleUpdates()
-    // start long-polling listener
-}
-```
 
 # Annotation mode
 
@@ -167,12 +108,14 @@ As described in the [about article](https://github.com/vendelieu/telegram-bot/wi
 
 (But if you want to have separate processing, the `@CommandHandler` annotation has a [`scope`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-command-handler/scope.html) parameter that you can isolate through.)
 
+See also [`@CommandHandler.CallbackQuery`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-command-handler/-callback-query/index.html) it's basically shortcut with predefined `CallbackQuery` scope.
+
 
 With the callback you can pass data in the format query parameters, \
 e.g. `greeting?name=Adam` in this example greeting is a command and everything after ? is data\
 in the format of key=value with `&` separator.
 
-It also possible to change command processing format and its delimiters in configuration.
+It also possible to change command processing format and its delimiters in [configuration](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal.configuration/-command-parsing-configuration/index.html).
 
 you must use the parameter name in the target function or use the `@ParamMapping` annotation to pass the data
 correctly.
@@ -224,23 +167,13 @@ The point is that these are internal library autowiring objects that are automat
 have been declared.\
 That is, if you need them, you can declare, and they will be transferred, if not, and there will be no problem.
 
-- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) - current update processed by bot ([`MessageUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-message-update/index.html), [`CallbackQueryUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-callback-query-update/index.html) works either).
+- [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) - current update processed by bot (all `ProcessedUpdate` subtypes also supported).
 - [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-user/index.html) - user object, for those cases when we do not need to use all update, but only user to send him a message.
 - And finally [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/index.html), this is the instance of the current bot required for sending actions.
 
-It is also possible to add your own autowiring objects with [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html) interface:
+#### Custom Autowiring types
 
-```kotlin
-data class UserContext(val id: Long)
-
-bot.addAutowiringObject(UserContext::class.java) {
-    Autowiring { update, bot -> 
-      // You can, for example, take the internal user ID from the database by telegramId
-      // db.select().from(User).where(telegram_id = update.user.id)
-      UserContext(1)
-    }
-}
-```
+to add autowiring objects you need to declare somewhere a `class`/`object` that implements the interface [`Autowiring`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html), and annotate it with [`@Injectable`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-injectable/index.html) and it's will be automatically handled.
 
 # Manual handling
 
