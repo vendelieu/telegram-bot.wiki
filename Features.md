@@ -29,23 +29,28 @@ Example usage:
 ```kotlin
 message{ "*Test*" }.options {
     parseMode = ParseMode.Markdown
-}.markup {
+}.replyKeyboardMarkup {
+    +"Test menu button"
+}.send(user, bot)
+```
+
+It's mostly convenient to use dsl for collecting keyboard markup, but if needed, you can also add markup manually.
+
+```kotlin
+message{ "*Test*" }.markup {
+    InlineKeyboardMarkup(
+        InlineKeyboardButton("test", callbackData = "testCallback")
+    )
+}.send(user, bot)
+
+```
+
+```kotlin
+message{ "*Test*" }.markup {
     ReplyKeyboardMarkup(
         KeyboardButton("Test menu button")
     )
 }.send(user, bot)
-```
-
-### Buttons builder
-
-Also, for inline/reply markup, there is a handy markup builder interfaces, see [Markup builders](https://github.com/vendelieu/telegram-bot/wiki/Markup-builders) article.
-
-But it also does not prevent you from manually building a markup:
-
-```kotlin
-InlineKeyboardMarkup(
-    InlineKeyboardButton("test", callbackData = "testCallback")
-)
 ```
 
 ## Entities
@@ -54,11 +59,10 @@ There is also a method for sending [`MessageEntity`](https://vendelieu.github.io
 Example usage:
 
 ```kotlin
-message{ "Test \$hello" }.markup {
-    ReplyKeyboardMarkup(
-        KeyboardButton("Test menu button")
-    )
+message{ "Test \$hello" }.replyKeyboardMarkup {
+    +"Test menu button"
 }.entities {
+    5 to 15 url "https://google.com" // add TextLink
     entity(EntityType.Bold, 0, 4)
     entity(EntityType.Cashtag, 5, 5) // backslash doesn't count (because it's used for compiler)
 }.send(user, bot)
