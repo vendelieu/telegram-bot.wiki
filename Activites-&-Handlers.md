@@ -1,0 +1,86 @@
+# Collecting activities
+
+Activities are collected and prepared all context in compile time.
+
+If you want to limit the area in which the package will be searched, you can pass a parameter to ksp:
+
+```gradle
+ksp {
+    arg("package", "com.example.mybot")
+}
+```
+
+note in such a case, in order for the collected actions to be processed correctly, you must also specify the package in the instance itself.
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN", "com.example.mybot")
+
+    bot.handleUpdates()
+    // start long-polling listener
+}
+```
+
+this option is added to be able to run multiple bot instances, to specify different packages you need to specify them with `;` separator.
+
+
+```gradle
+ksp {
+    arg("package", "com.example.mybot;com.example.mybot2")
+}
+```
+
+# Handlers
+
+You have two types of flow processing updates:
+
+# Functional 
+
+You establish the processing behavior through the lambda parameter function [`bot.handleUpdates() {}`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/handle-updates.html), or through [`bot.update.setListener { handle(it) { // set functional handling behavior }`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-listener.html).
+
+You can read more about manual processing in a [related article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
+
+See [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html).
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN")
+
+    bot.handleUpdates {
+         onMessage {
+             message { data.message?.text ?: "" }.send(data.message?.from!!, bot)
+         }
+   }
+}
+```
+
+# Annotation
+
+Annotation Depends on the selected processing mode: 
+
+## Webhooks
+
+In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
+
+## Long polling
+
+Call: `bot.handleUpdates()` or through `bot.update.setListener { handle(it) }`
+
+# Both
+
+Also, if desired, both these approaches can be combined using the same `setListener {}`, in such an approach even the same command can be processed twice, processing will be done in the order they are called.
+
+```kotlin
+fun main() = runBlocking {
+    val bot = TelegramBot("BOT_TOKEN", "eu.vendeli.samples.controller")
+
+    bot.update.setListener {
+        handle(it) // Here we send the update for annotation processing.
+        handle(it) { // Here we manually process it afterwards.
+            onMessage {
+                message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
+            }
+        }
+}
+```
+Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot_template/blob/poll/src/main/kotlin/com/example/poll/PollApplication.kt).
