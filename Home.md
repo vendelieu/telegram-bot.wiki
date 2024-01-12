@@ -90,3 +90,8 @@ After finding an activation, it also checks the user's rate limits on it, accord
 The final processing step is the invocation of the found activity.
 
 More details can be found in the [corresponding article](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation).
+
+# See also
+
+* [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
+* [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
