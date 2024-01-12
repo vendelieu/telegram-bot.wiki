@@ -3,7 +3,7 @@
 Certain updates may have text payload that can be parsed for further processing. Let's take a look at them:
 
 <p align="center">
-  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/8c2d38e4-408e-476b-a506-c354c78b5829" height="400" weight="400" alt="TextReference" />
+  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/8c2d38e4-408e-476b-a506-c354c78b5829" height="250" weight="200" alt="TextReference" />
 </p>
 
 From the listed updates, a certain parameter is selected and taken as [`TextReference`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-text-reference/index.html?query=interface%20TextReference), for further parsing.
