@@ -26,3 +26,8 @@ fun main() = runBlocking {
     bot.handleUpdates()
 }
 ```
+
+# See also
+
+* [Home](https://github.com/vendelieu/telegram-bot/wiki)
+* [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
