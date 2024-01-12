@@ -71,3 +71,4 @@ suspend fun start(deepLink: String?, user: User, bot: TelegramBot) {
 # See also
 
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
+* [Activities & Handlers](https://github.com/vendelieu/telegram-bot/wiki/Activites-&-Handlers)
