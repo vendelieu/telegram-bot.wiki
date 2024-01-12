@@ -35,11 +35,11 @@ You can see in the diagram below which components are mapped to which parts of t
 
 ## @ParamMapping
 
-There is also an annotation called [`@ParamMapping`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-param-mapping/index.html) for convenience or for some special case. 
+There is also an annotation called [`@ParamMapping`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-param-mapping/index.html) for convenience or for any special case. 
 
-It allows you to map the name of the parameter from the input text to any parameter. 
+It allows you to map the name of the parameter from the incoming text to any parameter. 
 
-This is also convenient when your input data is limited, for example, `CallbackData` (64 characters).
+This is also convenient when your incoming data is limited, for example, `CallbackData` (64 characters).
 
 See example of usage:
 `greeting?name=Adam`
