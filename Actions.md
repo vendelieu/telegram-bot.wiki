@@ -3,7 +3,7 @@ All telegram api requests are various kinds of [`TgAction`](https://vendelieu.gi
 which have wrapped in the form of [`message()`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.api/message.html)-type functions for the convenience of the library interface.
 
 <p align="center">
-    <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/89729a1f-0347-491c-bddf-fa84f28ebe8e" alt="Actions diagram" />
+    <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/618c5e14-f59f-4baf-ab5e-0dc38246ab85" alt="Actions diagram" />
 </p>
 
 Each `Action` may be able of having its own possible methods, depending on the available [`Feature`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.features/-feature/index.html).
