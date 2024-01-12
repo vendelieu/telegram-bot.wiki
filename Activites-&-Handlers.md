@@ -90,3 +90,4 @@ Example of combining usage you can see in a [poll sample](https://github.com/ven
 
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
+* [Features](https://github.com/vendelieu/telegram-bot/wiki/Features)
