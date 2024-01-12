@@ -25,7 +25,7 @@ If there is a user in the update, we check for exceeding the global rate limiter
 
 Next, depending on the payload, we take a particular update component containing text and parse it according to the configuration.
 
-More detailed you can see in [corresponding article](https://github.com/vendelieu/telegram-bot/wiki/Activity-parsing).
+More detailed you can see in [corresponding article](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing).
 
 ## Find Activity
 
