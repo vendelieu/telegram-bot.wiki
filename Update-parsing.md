@@ -33,7 +33,7 @@ You can see in the diagram below which components are mapped to which parts of t
   <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/ede51d18-2bcc-49df-9cfb-bc1a05782c2b" alt="Text parsing diagram" />
 </p>
 
-## ParamMapping
+## @ParamMapping
 
 There is also an annotation called [`@ParamMapping`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-param-mapping/index.html) for convenience or for some special case. 
 
