@@ -16,7 +16,7 @@ To change, all you need to do is assign via TelegramBot:
 
 ```kotlin
 fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN", "com.example.controllers") {
+    val bot = TelegramBot("BOT_TOKEN") {
         context {
           userData = UserDataImpl()
           chatData = ChatDataImpl()
