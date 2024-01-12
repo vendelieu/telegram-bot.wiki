@@ -67,3 +67,7 @@ suspend fun start(deepLink: String?, user: User, bot: TelegramBot) {
     message { "deeplink is $deepLink" }.send(to = user, via = bot)
 }
 ```
+
+# See also
+
+* [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
