@@ -84,3 +84,9 @@ fun main() = runBlocking {
 }
 ```
 Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot_template/blob/poll/src/main/kotlin/com/example/poll/PollApplication.kt).
+
+
+# See also
+
+* [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
+* [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
