@@ -4,6 +4,9 @@ In order to add a library to your project, you will need to add a `MavenCentral`
 Depending on which building script you use, the following a few examples:
 
 ##### pom.xml
+
+In maven there's no official support of ksp, so you should search actual way to add it to your project.
+
 ```xml
 <repository>
   <id>central</id>
