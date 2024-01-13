@@ -16,19 +16,19 @@ suspend fun start(user: User, bot: TelegramBot) {
 ```
 Let's go through the steps of what is what:
 
-#### 1. `TelegramBot("BOT_TOKEN")`
+#### 1. `TelegramBot`
 
 Next comes the initialization of the bot itself, the first parameter is the `token`.
 
 You can see more parameters and possible functions in documentation [there](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/index.html).
 
-#### 2. `bot.handleUpdates {}`
+#### 2. `bot.handleUpdates`
 Next is the shortcut for the another method [`bot.update.setListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-telegram-update-handler/set-listener.html), which sets the behavior that will be applied to incoming updates and starts listening in [long-polling](https://en.wikipedia.org/wiki/Push_technology#Long_polling) mode.
 
-#### 2. @CommandHandler(["/start"])
+#### 2. `CommandHandler`
 We mark function that will be triggered when given text/command will be catched.
 
-#### 4. `message {}.send()`
+#### 4. `message`
 Here, we send hello message to user that used `/start` command.
 
 ## See also
