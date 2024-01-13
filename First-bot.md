@@ -34,5 +34,5 @@ Here, we send hello message to user that used `/start` command.
 ## See also
 * [Actions](https://github.com/vendelieu/telegram-bot/wiki/Actions)
 * [Features](https://github.com/vendelieu/telegram-bot/wiki/Features)
-* [Updates handling](https://github.com/vendelieu/telegram-bot/wiki/Updates-handling)
+* [Updates parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Manual Dsl](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl)
