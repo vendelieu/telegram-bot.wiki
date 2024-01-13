@@ -78,3 +78,8 @@ inputChain("conversation") {
 ```
 
 You can read more about methods in the [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) class documentation.
+
+# See also
+
+* [Markup dsl](https://github.com/vendelieu/telegram-bot/wiki/Markup-dsl)
+* [Useful utilities](https://github.com/vendelieu/telegram-bot/wiki/Useful-utilities&tips)
