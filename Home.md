@@ -95,3 +95,4 @@ More details can be found in the [corresponding article](https://github.com/vend
 
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
+* [Bot configuration](https://github.com/vendelieu/telegram-bot/wiki/Bot-configuration)
