@@ -10,7 +10,7 @@ val bot = TelegramBot("BOT_TOKEN") {
   inputListener = RedisInputListenerImpl()
   classManager = KoinClassManagerImpl()
   logging {
-      botLogLevel = Level.DEBUG
+      botLogLevel = LogLvl.DEBUG
   }
 }
 // ...
