@@ -88,3 +88,8 @@ Example usage:
 ```kotlin
 photo { "FILE_ID" }.caption { "Test caption" }.send(user, bot)
 ```
+
+# See also
+
+* [Actions](https://github.com/vendelieu/telegram-bot/wiki/Actions)
+* [FSM | Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-%7C-Conversation-handling)
