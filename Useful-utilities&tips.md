@@ -68,20 +68,3 @@ fun main() = runBlocking {
   }
 }
 ```
-
-# Rewrite rate limiting message
-
-If you want the bot to send a custom message when the limits are exceeded, this can be done very easily:
-
-```kotlin
-fun main() = runBlocking {
-    val bot = TelegramBot("...") {
-      rateLimiter {
-        exceededAction = {telegramId: Long, bot: TelegramBot ->
-          message("limit exceeded bla bla...").send(telegramId, bot) 
-          // change message there or do whatever you like
-        }
-      }
-    }
-}
-```
