@@ -83,7 +83,7 @@ And the final step, if the handler doesn't find any matching activity ([`UpdateH
 
 ## Activity RateLimiter
 
-After finding an activity, it also checks the user's rate limits on it, according to the parameters specified in the activation parameters.
+After finding an activity, it also checks the user's rate limits on it, according to the parameters specified in the activity parameters.
 
 # Invocation
 
