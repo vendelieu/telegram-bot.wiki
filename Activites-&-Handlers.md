@@ -62,6 +62,16 @@ Annotation Depends on the selected processing mode:
 
 In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
 
+By default it will use processor for annotations, but if you want to have some custom behaviour it also can be set through [`setBehaviour`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-behaviour.html):
+
+```kotlin
+bot.update.setBehaviour {
+    // filter
+   // ...any other actions
+   update(it) // annotation processor
+}
+```
+
 ## Long polling
 
 Call: `bot.handleUpdates()` or through `bot.update.setListener { handle(it) }`
@@ -84,6 +94,8 @@ fun main() = runBlocking {
 }
 ```
 Example of combining usage you can see in a [poll sample](https://github.com/vendelieu/telegram-bot_template/blob/poll/src/main/kotlin/com/example/poll/PollApplication.kt).
+
+or in webhook handling you can set through `setBehaviour` as described before.
 
 
 # See also
