@@ -35,4 +35,4 @@ Here, we send hello message to user that used `/start` command.
 * [Actions](https://github.com/vendelieu/telegram-bot/wiki/Actions)
 * [Features](https://github.com/vendelieu/telegram-bot/wiki/Features)
 * [Updates parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
-* [Manual Dsl](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl)
+* [Functional DSL](https://github.com/vendelieu/telegram-bot/wiki/Functional-DSL)
