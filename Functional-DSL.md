@@ -1,9 +1,9 @@
 # To ~~infinity~~ manual handling and beyond!
-Although the basic mechanism of working with the bot involves working with annotations, but nevertheless it does not prevent the use of manual update processing.
+Although the basic mechanism of working with the bot involves working with annotations, but nevertheless it does not prevent the use of functional update processing.
 
 Moreover, the flexibility of the bot interface also allows you to combine the two modes.
 
-## Manual handling DSL
+## Functional handling DSL
 In most manual processing methods differ in the types of [`Update`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-update/index.html) supported, in simple terms you can put a listener on a certain type of data.
 
 By way of example:
@@ -77,7 +77,7 @@ inputChain("conversation") {
 }
 ```
 
-You can read more about methods in the [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html) class documentation.
+You can read more about methods in the [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html) class documentation.
 
 # See also
 
