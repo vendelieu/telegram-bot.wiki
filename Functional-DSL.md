@@ -14,7 +14,7 @@ suspend fun main() {
 
     bot.handleUpdates() {
         onChosenInlineResult {
-            println("got a result ${update.resultId} from ${update.from}")
+            println("got a result ${update.chosenInlineResult.resultId} from ${update.user}")
         }
     }
 }
@@ -36,7 +36,7 @@ fun main() = runBlocking {
             message { "Hello" }.send(user, bot)
         }
         onCommand("""(red|green|blue)""".toRegex()) {
-            message { "you typed ${update.message.text} color" }.send(user, bot)
+            message { "you typed ${update.text} color" }.send(user, bot)
         }
     }
 }
