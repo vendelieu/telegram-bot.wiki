@@ -1,4 +1,4 @@
-# To ~~infinity~~ manual handling and beyond!
+# To ~~infinity~~ functional handling and beyond!
 Although the basic mechanism of working with the bot involves working with annotations, but nevertheless it does not prevent the use of functional update processing.
 
 Moreover, the flexibility of the bot interface also allows you to combine the two modes.
