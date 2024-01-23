@@ -14,7 +14,7 @@ suspend fun main() {
 
     bot.handleUpdates() {
         onChosenInlineResult {
-            println("got a result ${data.resultId} from ${data.from}")
+            println("got a result ${update.resultId} from ${update.from}")
         }
     }
 }
@@ -59,7 +59,7 @@ fun main() = runBlocking {
             bot.inputListener[user] = "testInput"
         }
         onInput("testInput") {
-            message { "Hey, nice to meet you, ${message.text}" }.send(user, bot)
+            message { "Hey, nice to meet you, ${update.text}" }.send(user, bot)
         }
     }
 }
@@ -67,9 +67,9 @@ fun main() = runBlocking {
 Also, you can use input chaining:
 ```kotlin
 inputChain("conversation") {
-     message { "Nice to meet you, ${message.text}" }.send(user, bot)
+     message { "Nice to meet you, ${update.text}" }.send(user, bot)
      message { "What is your favorite food?" }.send(user, bot)
-}.breakIf({ message.text == "peanut butter" }) { // chain break condition
+}.breakIf({ update.text == "peanut butter" }) { // chain break condition
      message { "Oh, too bad, I'm allergic to it." }.send(user, bot)
      // action that will be applied when match
 }.andThen {
