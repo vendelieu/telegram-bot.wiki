@@ -48,7 +48,7 @@ fun main() = runBlocking {
 
     bot.handleUpdates {
          onMessage {
-             message { data.message?.text ?: "" }.send(data.message?.from!!, bot)
+             message { update.text }.send(update.user, bot)
          }
    }
 }
@@ -88,7 +88,7 @@ fun main() = runBlocking {
         handle(it) // Here we send the update for annotation processing.
         handle(it) { // Here we manually process it afterwards.
             onMessage {
-                message { it.message?.text ?: "" }.send(it.message!!.from!!.id, bot)
+                message { update.text }.send(update.user, bot)
             }
         }
 }
