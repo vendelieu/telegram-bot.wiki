@@ -38,9 +38,9 @@ You have two types of flow processing updates:
 
 You establish the processing behavior through the lambda parameter function [`bot.handleUpdates() {}`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/handle-updates.html), or through [`bot.update.setListener { handle(it) { // set functional handling behavior }`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-listener.html).
 
-You can read more about manual processing in a [related article](https://github.com/vendelieu/telegram-bot/wiki/Manual-Dsl).
+You can read more about  functional processing in a [related article](https://github.com/vendelieu/telegram-bot/wiki/Functional-Dsl).
 
-See [`ManualHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-manual-handling-dsl/index.html).
+See [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html).
 
 ```kotlin
 fun main() = runBlocking {
