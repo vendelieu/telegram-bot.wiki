@@ -25,7 +25,7 @@ If there is a user in the update, we check for exceeding the global rate limiter
 
 Next, depending on the payload, we take a particular update component containing text and parse it according to the configuration.
 
-More detailed you can see in [corresponding article](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing).
+More detailed you can see in [update parsing article](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing).
 
 ## Find Activity
 
@@ -93,7 +93,7 @@ Activity refers to the different types of handlers the telegram bot library can 
 
 The final processing step is the invocation of the found activity.
 
-More details can be found in the [corresponding article](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation).
+More details can be found in the [invocation article](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation).
 
 # See also
 
