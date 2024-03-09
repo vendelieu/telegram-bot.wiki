@@ -30,7 +30,7 @@ See configuration [`commandParsing`](https://vendelieu.github.io/telegram-bot/-t
 You can see in the diagram below which components are mapped to which parts of the target function.
 
 <p align="center">
-  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/af04888f-a318-402a-8a07-1d1bc5c8a832" alt="Text parsing diagram" />
+  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/7489099a-cca8-4049-a374-efaf6ce52128" alt="Text parsing diagram" />
 </p>
 
 ## @ParamMapping
