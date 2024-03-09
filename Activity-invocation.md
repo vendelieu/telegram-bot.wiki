@@ -8,7 +8,7 @@ The parameters that can be passed are:
 
 It is also possible to add a custom type for passing. 
 
-To do this, add a class that implements [`Autowiring<T>`]() and mark it with the [`@Injectable`]() annotation. 
+To do this, add a class that implements [`Autowiring<T>`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-autowiring/index.html) and mark it with the [`@Injectable`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-injectable/index.html) annotation. 
 
 After implementing the `Autowiring` interface - `T` will be available for passing in target functions and will be obtained through the method described in the interface. 
 
