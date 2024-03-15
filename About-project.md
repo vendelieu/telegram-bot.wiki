@@ -2,13 +2,13 @@
 
 ### Less time to the bot interface - More time to the business logic behind it.
 
-No matter which method of processing you prefer manually or through annotations, the process from idea to implementation is as short as possible.
+No matter which method of processing you prefer functional or through annotations, the process from idea to implementation is as short as possible.
 
 ### The interface should be lightweight.
 
 The library tries to be flexible and provide the ability to do what you need, but the choice of what you need and the ability to implement it is left to the user.
 
-For example, [exception handling](https://github.com/vendelieu/telegram-bot_template/tree/exception-handling) or [update filtering](https://github.com/vendelieu/telegram-bot/wiki/Useful-utilities&tips#filtering-updates).
+For example, [exception handling](https://github.com/vendelieu/telegram-bot_template/tree/exception-handling) or [update filtering](https://github.com/vendelieu/telegram-bot/wiki/Useful-utilities-and-tips#filtering-updates).
 
 # Approach of library interface building
 
@@ -28,11 +28,10 @@ As you may have noticed the difference between the two sending methods is that w
 
 ## Commands
 
-In fact, the concept of commands in the interface of the library is slightly different from that in the `Telegram Bot Api`, it is more extensive and involves checking for keywords not only `text` but also `callback queries`. 
+In fact, the concept of commands in the interface of the library is slightly different from that in the `Telegram Bot Api`, it is more extensive and involves checking for keywords not only `text` but also cover any provided scope, see [command section](https://github.com/vendelieu/telegram-bot/wiki#commands) and [update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing) section. 
 
-Because in essence callback queries act as the same entity.
 
-But if you want you can use the `CallbackQuery` nested annotation (`@CommandHandler.CallbackQuery` or import and use as is), it's kind of a shortcut with a preset scope.
+Also if you want you can use the `@CallbackQuery`, nested annotation (`@CommandHandler.CallbackQuery` or import and use as is), it's kind of a shortcut with a preset CallbackQuery scope.
 
 ## See also
 * [Installation](https://github.com/vendelieu/telegram-bot/wiki/Installation)
