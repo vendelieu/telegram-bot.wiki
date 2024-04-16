@@ -33,7 +33,7 @@ There's list of parameters that can be set:
 - `SSL_PORT`: The port number for SSL/TLS connections.
 - `PEM_PRIVATE_KEY_PATH`: The path to the PEM private key file.
 - `PEM_CHAIN_PATH`: The path to the PEM certificate chain file.
-- `PEM_PRIVATE_KEY`: The PEM private key as a character array.
+- `PEM_PRIVATE_KEY`: The PEM private key PASSWORD as a character array.
 - `KEYSTORE_PATH`: The path to the Java KeyStore file.
 - `KEYSTORE_PASSWORD`: The password for the KeyStore.
 - `KEY_ALIAS`: The alias for the key in the KeyStore.
