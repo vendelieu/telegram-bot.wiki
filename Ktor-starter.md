@@ -2,6 +2,19 @@
 
 The module is designed to facilitate the creation of a webhook server for Telegram bots. It allows developers to configure the server, including SSL/TLS settings, and declare multiple Telegram bots with custom configurations. The setup process is flexible, enabling developers to tailor the server to their specific needs.
 
+# Installation
+
+To install ktor starter add additional dependency to main telegram-bot library:
+
+```gradle
+dependencies {
+    implementation("eu.vendeli:telegram-bot:x.y.z")
+    ksp("eu.vendeli:ksp:x.y.z")
+    implementation("eu.vendeli:spring-ktgram-starter:x.y.z")
+    // change x.y.z to current library version
+}
+```
+
 # Key Components
 
 `serveWebhook` Function
