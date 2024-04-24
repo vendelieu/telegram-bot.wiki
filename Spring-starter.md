@@ -46,7 +46,6 @@ It also supports multiple bot instances, to initialize several ones just declare
 
 ```yaml
 ktgram:
- autoStartPolling: true
  bot:
     - token: YOUR_BOT_TOKEN
     - token: SECOND_BOT_TOKEN
