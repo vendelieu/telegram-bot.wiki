@@ -57,7 +57,3 @@ For more advanced configurations, such as customizing bot behavior or integratin
 
 > [!TIP]
 > To configure each initialized instance with a custom configuration, distinguish them by their identifier (the BotConfiguration class also has an identifier).
-
-## Conclusion
-
-The Spring Starter Library for Telegram Bot offers a powerful and flexible way to integrate Telegram bots into Spring Boot applications. With its auto-configuration capabilities, support for configuration properties, and seamless integration with the Spring ecosystem, it simplifies the development and management of Telegram bots. Whether you're building a simple bot or a complex application, this library provides the tools you need to get started quickly and efficiently.
