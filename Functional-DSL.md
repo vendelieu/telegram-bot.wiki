@@ -80,7 +80,7 @@ inputChain("conversation") {
 You can read more about methods in the [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html) class documentation.
 
 > [!CAUTION]
-> Be aware that if you use both handlers (functional, annotation) inputs may work not as it seems to be (each processor clears input after been processed, if you want another behaviour change `inputAutoRemoval` configuration
+> Be aware that if you use both handlers (functional, annotation) inputs may work not as it seems to be (each processor clears input after being processed, if you want another behavior change inputAutoRemoval configuration).
 
 # See also
 
