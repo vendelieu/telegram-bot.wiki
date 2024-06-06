@@ -34,11 +34,11 @@ ksp {
 }
 ```
 
-# Handlers
+# Processors
 
 You have two types of flow processing updates:
 
-# Functional 
+## Functional 
 
 You establish the processing behavior through the lambda parameter function [`bot.handleUpdates() {}`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/handle-updates.html), or through [`bot.update.setListener { handle(it) { // set functional handling behavior }`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-listener.html).
 
@@ -58,11 +58,11 @@ fun main() = runBlocking {
 }
 ```
 
-# Annotation
+## Annotation
 
 Annotation Depends on the selected processing mode: 
 
-## Webhooks
+### Webhooks
 
 In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
 
@@ -76,11 +76,11 @@ bot.update.setBehaviour {
 }
 ```
 
-## Long polling
+### Long polling
 
 Call: `bot.handleUpdates()` or through `bot.update.setListener { handle(it) }`
 
-# Both
+## Both
 
 Also, if desired, both these approaches can be combined using the same `setListener {}`, in such an approach even the same command can be processed twice, processing will be done in the order they are called.
 
