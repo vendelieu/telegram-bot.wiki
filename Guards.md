@@ -44,11 +44,14 @@ To integrate these guards with your bot commands, you can create a guard that ch
 ## Implementing Example
 
 ```kotlin
+// define your guard filter class somewhere that implements Filter interface
 object YourGuard : Filter {
     override suspend fun condition(user: User?, update: ProcessedUpdate, bot: TelegramBot): Boolean {
         // write your condition here
     }
 }
+
+// ...
 
 @CommandHandler(["yourCommand"], guard = YourGuard::class)
 fun stopHandling(bot: TelegramBot) {
