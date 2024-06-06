@@ -53,7 +53,7 @@ object YourGuard : Filter {
 
 // ...
 
-@CommandHandler(["yourCommand"], guard = YourGuard::class)
+@CommandHandler(["yourCommand"], guard = YourGuard::class) // InputHandler also is supported
 fun stopHandling(bot: TelegramBot) {
     bot.update.stopListener()
 }
