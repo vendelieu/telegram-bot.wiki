@@ -1,12 +1,8 @@
-# Command and Event Handling Annotations
+# Variety of Handlers
 
-## Overview
+In bot development, particularly in systems involving user interactions, it is crucial to manage and process commands and events efficiently. 
 
-In software development, particularly in systems involving user interactions, it is crucial to manage and process commands and events efficiently. 
-
-Annotations are a powerful feature in programming languages like Kotlin that allow developers to add metadata to code, which can then be used to influence its behavior at runtime or compile-time.
-
-This article describes a set of custom annotations used in Kotlin to handle various types of commands and events. These annotations mark functions designed to process specific commands, inputs, or updates and provide metadata such as command keywords, rate limits, scopes, and guards.
+These annotations mark functions designed to process specific commands, inputs, or updates and provide metadata such as command keywords, rate limits, scopes, and guards.
 
 ## Annotations Overview
 
@@ -171,3 +167,10 @@ The `UnprocessedHandler` annotation allows developers to define a default handle
 
 ## Conclusion
 These custom annotations provide a robust and flexible framework for handling commands, inputs, and events. By leveraging annotations, developers can add meaningful metadata to their functions, streamline the command and event handling process, and ensure their applications are responsive and well-organized.
+
+# See also
+
+* [Activities & Processors](https://github.com/vendelieu/telegram-bot/wiki/Activites-and-Processors)
+* [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
+* [FSM and Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-%7C-Conversation-handling)
+* [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
