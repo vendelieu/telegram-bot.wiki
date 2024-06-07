@@ -44,8 +44,8 @@ To integrate these guards with your bot commands, you can create a guard that ch
 ## Implementing Example
 
 ```kotlin
-// define somewhere your guard filter class that implements Filter interface
-object YourGuard : Filter {
+// define somewhere your guard class that implements Guard interface
+object YourGuard : Guard {
     override suspend fun condition(user: User?, update: ProcessedUpdate, bot: TelegramBot): Boolean {
         // write your condition here
     }
