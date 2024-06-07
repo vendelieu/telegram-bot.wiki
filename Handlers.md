@@ -74,7 +74,7 @@ suspend fun test(update: EditedMessageUpdate, user: User, bot: TelegramBot) {
 ```
 
 #### Matching
-The `CommonHandler` annotation is has it's own matching process. This process includes checking if updates match specified text or regex patterns, ensures is given filter passes, and ensures the command is processed in the correct scope, only when all these conditions are met handler will be match against update.
+The `CommonHandler` annotation is has its own matching process. This process includes checking if updates match specified text or regex patterns, ensures is given filter passes, and ensures the command is processed in the correct scope, only when all these conditions are met handler will be match against update.
 
 So basically same text payload can be matched to different activities depending on filter and other context. 
 
