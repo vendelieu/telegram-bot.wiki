@@ -21,18 +21,49 @@ message{ "*Test*" }.options {
 }.send(user, bot)
 ```
 ## Markup
-There is also a method for sending markups that supports different type of [keyboards](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-keyboard/index.html): \
+
+There is also a method for sending markups that supports all kind of [keyboards](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-keyboard/index.html): \
 [`ReplyKeyboardMarkup`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-reply-keyboard-markup/index.html), [`InlineKeyboardMarkup`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-inline-keyboard-markup/index.html), [`ForceReply`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-force-reply/index.html), [`ReplyKeyboardRemove`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-reply-keyboard-remove/index.html).
 
-Example usage:
+### Inline Keyboard Markup
+
+This builder allows you to construct inline buttons with any combination of parameters.
 
 ```kotlin
-message{ "*Test*" }.options {
-    parseMode = ParseMode.Markdown
-}.replyKeyboardMarkup {
-    +"Test menu button"
+message{ "Test" }.inlineKeyboardMarkup {
+    "name" callback "callbackData"         //
+    "buttonName" url "https://google.com"  //--- these two buttons will be in the same row.
+    newLine() // or br()
+    "otherButton" webAppInfo "data"       // this will be in other row
+
+    // you can also use a different style within the builder:
+    callbackData("buttonName") { "callbackData" }
+}.send(user, bot)
+
+```
+
+More details can be seen in the builder [documentation](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils.builders/-inline-keyboard-markup-builder/index.html).
+
+### Reply Keyboard Markup
+
+This builder allows you to construct menu buttons.
+
+```kotlin
+message{ "Test" }.replyKeyboardMarkup {
+  + "Menu button"     // you can add buttons by using unary plus operator
+  + "Menu button 2"
+  br() // go to second row
+  "Send polls 👀" requestPoll true   // button with parameter
+
+  options {
+    resizeKeyboard = true
+  }
 }.send(user, bot)
 ```
+
+Additional options applicable to the keyboard can be seen in [`ReplyKeyboardMarkupOptions`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal.options/-reply-keyboard-markup-options/index.html).
+
+See the builder [documentation](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils.builders/-reply-keyboard-markup-builder/index.html) for more details about the methods.
 
 It's mostly convenient to use dsl for collecting keyboard markup, but if needed, you can also add markup manually.
 
