@@ -82,6 +82,8 @@ We advise to use it without abuse, since it checks doing iteration over all entr
 
 And the final step, if the handler doesn't find any matching activity ([`UpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-update-handler/index.html) works completely in parallel and don't count as usual activity), then the [`UnprocessedHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-unprocessed-handler/index.html) comes into play, if it is set, it will handle this case, it may be useful to warn the user that something has gone wrong.
 
+More detailed read in [Handlers article](https://github.com/vendelieu/telegram-bot/wiki/Handlers).
+
 ## Activity RateLimiter
 
 After finding an activity, it also checks the user's rate limits on it, according to the parameters specified in the activity parameters.
