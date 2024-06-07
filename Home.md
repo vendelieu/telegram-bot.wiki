@@ -32,7 +32,7 @@ More detailed you can see in [update parsing article](https://github.com/vendeli
 Next, according to the processing priority:
 
 <p align="center">
-  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/ed80628a-4160-4ea1-bad2-97b3745be10a" alt="Handling priority diagram" />
+  <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/6178c410-9b9e-4045-9f03-4791b3f49894" alt="Handling priority diagram" />
 </p>
 
 We are looking for a correspondence between the parsed data and the activities we are operating on.
@@ -72,10 +72,11 @@ Below you can see an example of processing an update when there is no match on `
   <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/925d3e05-0985-43d5-8d6f-b3f2786ff212" alt="Priority example diagram" />
 </p>
 
-### Regex
+### Commons
 
-If the handler finds no `commands` or `inputs`, it checks the text load against `regex` handlers.
-We advise to use it without abuse.
+If the handler finds no `commands` or `inputs`, it checks the text load against `common` handlers.
+
+We advise to use it without abuse, since it checks doing iteration over all entries.
 
 ### Unprocessed
 
