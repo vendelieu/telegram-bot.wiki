@@ -65,7 +65,7 @@ fun main() = runBlocking {
 }
 ```
 
-to more complicated logic take a look at guards or `@CommonHandler`.
+to include filtering in your command matching or excluding process take a look at guards or `@CommonHandler`.
 
 # Exception handling
 
