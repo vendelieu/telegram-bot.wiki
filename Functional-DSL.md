@@ -1,10 +1,11 @@
-# To ~~infinity~~ functional processing and beyond!
+# To ~~infinity~~ functional handling and beyond!
 Although the basic mechanism of working with the bot involves working with annotations, but nevertheless it does not prevent the use of functional update processing.
 
 Moreover, the flexibility of the bot interface also allows you to combine the two modes.
 
 ## Functional handling DSL
-In most manual processing methods differ in the types of [`Update`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-update/index.html) supported, in simple terms you can put a listener on a certain type of data.
+
+In most functional processing methods differ in the types of [`Update`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-update/index.html) supported, in simple terms you can put a listener on a certain type of data.
 
 By way of example:
 
