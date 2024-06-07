@@ -44,11 +44,7 @@ fun main() = runBlocking {
 
 # Filtering updates
 
-The documentation mentions that you can implement update filtering yourself.
-
-Yes, this is true, it is not done in the library itself because it can be done very easily by yourself and not to complicate the internal logic for those who do not need this functionality.
-
-There's simple example how can it be done:
+If there's no complex conditions you can simply filter some updates for being processed:
 
 ```kotlin
 // function where updates filtering condition defined
@@ -68,6 +64,8 @@ fun main() = runBlocking {
   }
 }
 ```
+
+to more complicated logic take a look at guards or `@CommonHandler`.
 
 # Exception handling
 
