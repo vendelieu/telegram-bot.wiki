@@ -108,4 +108,4 @@ or in webhook handling you can set through `setBehaviour` as described before.
 
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
-* [Features](https://github.com/vendelieu/telegram-bot/wiki/Features)
+* [Actions](https://github.com/vendelieu/telegram-bot/wiki/Actions)
