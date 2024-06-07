@@ -167,7 +167,7 @@ The `UnprocessedHandler` annotation allows developers to define a default handle
 
 ## Conclusion
 
-These custom annotations provide a robust and flexible tools for handling commands, inputs, and events.
+These annotations provide a robust and flexible tools for handling commands, inputs, and events.
 
 # See also
 
