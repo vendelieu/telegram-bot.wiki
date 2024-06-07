@@ -85,5 +85,5 @@ You can read more about methods in the [`FunctionalHandlingDsl`](https://vendeli
 
 # See also
 
-* [Markup dsl](https://github.com/vendelieu/telegram-bot/wiki/Markup-dsl)
+* [Action](https://github.com/vendelieu/telegram-bot/wiki/Actions)
 * [Useful utilities](https://github.com/vendelieu/telegram-bot/wiki/Useful-utilities-and-tips)
