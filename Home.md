@@ -100,5 +100,6 @@ More details can be found in the [invocation article](https://github.com/vendeli
 
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
+* [Handlers](https://github.com/vendelieu/telegram-bot/wiki/Handlers)
 * [Bot configuration](https://github.com/vendelieu/telegram-bot/wiki/Bot-configuration)
 * [Web starters (Spring, Ktor)](https://github.com/vendelieu/telegram-bot/wiki/Web-starters-(Spring-and-Ktor))
