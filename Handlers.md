@@ -166,7 +166,8 @@ For applications that involve various types of events, such as message updates, 
 The `UnprocessedHandler` annotation allows developers to define a default handler for updates that are not processed by any other handler. This ensures that no update goes unhandled, providing a fallback mechanism to manage unexpected or uncategorized updates.
 
 ## Conclusion
-These custom annotations provide a robust and flexible framework for handling commands, inputs, and events. By leveraging annotations, developers can add meaningful metadata to their functions, streamline the command and event handling process, and ensure their applications are responsive and well-organized.
+
+These custom annotations provide a robust and flexible tools for handling commands, inputs, and events.
 
 # See also
 
