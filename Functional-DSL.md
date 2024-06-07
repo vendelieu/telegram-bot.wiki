@@ -1,4 +1,4 @@
-# To ~~infinity~~ functional handling and beyond!
+# To ~~infinity~~ functional processing and beyond!
 Although the basic mechanism of working with the bot involves working with annotations, but nevertheless it does not prevent the use of functional update processing.
 
 Moreover, the flexibility of the bot interface also allows you to combine the two modes.
@@ -80,7 +80,7 @@ inputChain("conversation") {
 You can read more about methods in the [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html) class documentation.
 
 > [!CAUTION]
-> Be aware that if you use both handlers (functional, annotation) inputs may work not as it seems to be (each processor clears input after being processed, if you want another behavior change inputAutoRemoval configuration).
+> Be aware that if you use both processors (functional, annotation) inputs may work not as it seems to be (each processor clears input after being processed, if you want another behavior change inputAutoRemoval configuration).
 
 # See also
 
