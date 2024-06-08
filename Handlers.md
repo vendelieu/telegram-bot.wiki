@@ -109,7 +109,7 @@ The `UpdateHandler` annotation marks functions that handle specific types of inc
 
 ```kotlin
 @UpdateHandler([UpdateType.PRE_CHECKOUT_QUERY])
-suspend fun test(update: ProcessedUpdate, user: User, bot: TelegramBot) {
+suspend fun test(update: PreCheckoutQueryUpdate, user: User, bot: TelegramBot) {
     //...
 }
 ```
