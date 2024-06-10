@@ -112,7 +112,7 @@ message{ "Test \$hello" }.replyKeyboardMarkup {
 
 ### Contextual entities.
 
-Entities can also be added through the context of some constructs, they are labeled with a specific [EntitiesContextBuilder](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils.builders/-entities-context-builder/index.html) interface, it is also present in the caption feature.
+Entities can also be added through the context of some constructs, they are labeled with a specific [EntitiesContextBuilder](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils.builders/-entities-ctx-builder/index.html) interface, it is also present in the caption feature.
 
 Example usage:
 
