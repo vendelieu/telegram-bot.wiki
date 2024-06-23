@@ -1,6 +1,6 @@
 # All requests is Actions
-All telegram api requests are various kinds of [`TgAction`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-tg-action/index.html) interfaces that implementing different methods such as [`SendMessageAction`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.api/-send-message-action/index.html), \
-which have wrapped in the form of [`message()`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.api/message.html) - type functions for the convenience of the library interface.
+All telegram api requests are various kinds of [`TgAction`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-tg-action/index.html) interfaces that implementing different methods such as [`SendMessageAction`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.api.message/-send-message-action/index.html), \
+which have wrapped in the form of [`message()`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.api.message/message.html) - type functions for the convenience of the library interface.
 
 <p align="center">
     <img src="https://github.com/vendelieu/telegram-bot/assets/3987067/2d097d60-1907-4ca1-8ad3-3ee8d223f8eb" alt="Actions diagram" />
