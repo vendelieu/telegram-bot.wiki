@@ -54,8 +54,8 @@ object YourGuard : Guard {
 // ...
 
 @CommandHandler(["yourCommand"], guard = YourGuard::class) // InputHandler also is supported
-fun stopHandling(bot: TelegramBot) {
-    bot.update.stopListener()
+fun command(bot: TelegramBot) {
+   // command body
 }
 ```
 
