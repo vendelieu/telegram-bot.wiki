@@ -28,6 +28,8 @@ A specialized version of the `CommandHandler` annotation designed specifically f
 
 It includes similar properties as `CommandHandler`, with a focus on callback-related commands.
 
+*It's actually the same as just `@CommandHandler` with a preset `UpdateType.CALLBACK_QUERY` scope*. 
+
 ```kotlin
 @CommandHandler.CallbackQuery(["text"], rateLimits = RateLimits(period = 10, rate = 5))
 suspend fun test(user: User, bot: TelegramBot) {
