@@ -40,6 +40,8 @@ suspend fun test(user: User, bot: TelegramBot) {
 ### CommonHandler
 The `CommonHandler` annotation is intended for functions that process commands with lower priority compared to `CommandHandler` and `InputHandler`. It is used at the source level and provides a flexible way to define common command handlers.
 
+**Be aware, priority works within just `@CommonHandler` itself.**
+
 #### CommonHandler.Text
 
 This annotation specifies text matching against updates. It includes properties to define the matching text, filtering conditions, priority, scope, and rate limits.
