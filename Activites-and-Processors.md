@@ -92,7 +92,7 @@ fun main() = runBlocking {
 
     bot.update.setListener {
         handle(it) // Here we send the update for annotation processing.
-        handle(it) { // Here we manually process it afterwards.
+        handle(it) { // Here we functionally process it afterwards.
             onMessage {
                 message { update.text }.send(update.user, bot)
             }
