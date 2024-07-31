@@ -32,6 +32,7 @@ The library uses Spring Boot's `@ConfigurationProperties` to bind configuration 
 ```yaml
 ktgram:
  autoStartPolling: true
+ shareHttpClient: true
  bot:
     - token: YOUR_BOT_TOKEN
       pckg: com.example.bot
