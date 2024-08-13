@@ -62,3 +62,12 @@ And after we described the mechanism to start the processing, we just need to ca
 ```kotlin
 bot.inputListener.setChain(user, Conversation.Name)
 ```
+
+## `ChainStateManager`
+
+There's also a mechanism to automatically save a state from each step.
+
+It requires adding [`ChainStateManager`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.ctx/-chain-state-manager/index.html) implementation to the parent class,
+also in the links themselves you can specify which parameter to save or make transformations through overriding [`stateSelector`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-chain-link/state-selector.html) parameter, by default `text` payload is taken.
+
+Default implementation via `ConcurrentHashMap` - [`ChainStateManagerImpl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.implementations/-chain-state-manager-impl/index.html) is provided, but for serious projects it is recommended to use other solutions :).
