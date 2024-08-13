@@ -27,11 +27,15 @@ The implementation of this interface can be passed through a secondary construct
 val bot = TelegramBot(ConfigLoaderImpl)
 ```
 
+Currently there's several modules provided that implements this interface like `ktgram-config-env`, `ktgram-config-toml`.
+
 # BotConfiguration Overview
 
-The `BotConfiguration` class serves as the central hub for configuring a bot. It includes properties for identifying the bot, setting up the API host, determining whether the bot operates in a test environment, handling inputs, managing classes, and controlling input auto-removal. Additionally, it provides internal properties for rate limiting, HTTP client configuration, logging, update listening, and command parsing.
+### BotConfiguration
 
-## Properties
+The `BotConfiguration` class is the central hub for configuring a bot. It includes properties for identifying the bot, setting up the API host, determining whether the bot operates in a test environment, handling inputs, managing classes, and controlling input auto-removal. Additionally, it provides internal properties for rate limiting, HTTP client configuration, logging, update listening, and command parsing.
+
+#### Properties
 
 - `identifier`: Identifies different bot instances during multi-bot processing.
 - `apiHost`: Host of the Telegram API.
@@ -39,8 +43,14 @@ The `BotConfiguration` class serves as the central hub for configuring a bot. It
 - `inputListener`: Instance of the input handling class.
 - `classManager`: Manager used to get classes.
 - `inputAutoRemoval`: Flag regulating the auto-deletion of the input point during processing.
+- `exceptionHandlingStrategy`: Defines the strategy for handling exceptions.
+    * `CollectToChannel` - Collect to `TgUpdateHandler.caughtExceptions`.
+    * `Throw` - Throw again wrapped with `TgException`.
+    * `DoNothing` - Do nothing :)
+    * `Handle` - Set custom handler.
+- `throwExOnActionsFailure`: Throws an exception when any bot request fails.
 
-## Configuration blocks
+#### Configuration Blocks
 
 `BotConfiguration` also offers functions to configure its internal components:
 
@@ -51,8 +61,6 @@ The `BotConfiguration` class serves as the central hub for configuring a bot. It
 - `commandParsing(block: CommandParsingConfiguration.() -> Unit)`: Specifies command parsing pattern.
 
 ## Associated Configuration Classes
-
-Several classes are associated with `BotConfiguration`, each responsible for configuring a specific aspect of the bot.
 
 ### RateLimiterConfiguration
 
@@ -79,6 +87,7 @@ Contains configuration for the bot's HTTP client.
 
 Manages logging levels for bot actions and HTTP requests.
 
+- `logger`: Logger which will be used for logging.
 - `botLogLevel`: Level of logs for bot actions.
 - `httpLogLevel`: Level of logs for HTTP requests.
 
@@ -111,12 +120,8 @@ val bot = TelegramBot("TOKEN") {
     apiHost = "https://api.telegram.org",
     isTestEnv = true,
     inputListener = InputListenerMapImpl(),
-    classManager = ClassManagerImpl()
+    classManager = ClassManagerImpl(),
 
-    rateLimiter {
-        limits = RateLimits() // Customize rate limits here
-        mechanism = TokenBucketLimiterImpl()
-    }
     httpClient {
         requestTimeoutMillis = 5000L
         connectTimeoutMillis = 3000L
@@ -132,7 +137,7 @@ val bot = TelegramBot("TOKEN") {
         pullingDelay = 1000L
     }
     commandParsing {
-        commandDelimiter = '/'
+        commandDelimiter = '*'
         parametersDelimiter = '&'
         restrictSpacesInCommands = true
     }
