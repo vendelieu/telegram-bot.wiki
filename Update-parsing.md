@@ -68,6 +68,10 @@ suspend fun start(deepLink: String?, user: User, bot: TelegramBot) {
 }
 ```
 
+# Group commands
+
+In `commandParsing` configuration we have parameter [`useIdentifierInGroupCommands`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal.configuration/-command-parsing-configuration/use-identifier-in-group-commands.html) when it turned on, we can use `TelegramBot.identifier` (don't forget to change it if you are using described parameter) in the command matching process, it helps to separate similar commands between several bots, otherwise the `@MyBot` part will just be skipped. 
+
 # See also
 
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
