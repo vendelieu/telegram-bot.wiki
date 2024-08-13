@@ -122,7 +122,6 @@ To configure bot call `declareBot {}` which have such parameters:
 
 - `token`: The bot token.
 - `pckg`: The package name for the bot.
-- `identifier`: A unique identifier for the bot.
 - `configuration`: A lambda function for configuring the bot.
 - `handlingBehaviour`: A lambda function for setting the bot's handling behavior.
 - `onInit`: A lambda function to be executed when the bot is initialized.
