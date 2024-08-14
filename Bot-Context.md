@@ -11,7 +11,20 @@ The bot can also provide the ability to remember some data through the `UserData
 By default, implementation is provided through [`ConcurrentHashMap`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/java.util.concurrent.-concurrent-map/) but can be changed to your own through [`UserData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-chat-data/index.html) and [`ChatData`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-user-data/index.html) interfaces using
 the data storage tools of your choice.
 
+
+> [!CAUTION]
+> Don't forget to hit gradle `kspKotlin`/or any relevant ksp task to make required codegen bindings available. 
+
+
 To change, all you need to do is put under your implementation `@CtxProvider` annotation and run gradle ksp task (or build).
+
+```kotlin
+@CtxProvider
+class MyRedis : UserData<String> {
+    // ...
+}
+
+```
 
 # See also
 
