@@ -33,7 +33,7 @@ message{ "*Test*" }.options {
 ```
 ## Markup
 
-There is also a method for sending markups that supports all kind of [keyboards](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-keyboard/index.html): \
+There is also a method for sending markups that supports all kind of [keyboards](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.marker/-keyboard/index.html): \
 [`ReplyKeyboardMarkup`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-reply-keyboard-markup/index.html), [`InlineKeyboardMarkup`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-inline-keyboard-markup/index.html), [`ForceReply`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-force-reply/index.html), [`ReplyKeyboardRemove`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.keyboard/-reply-keyboard-remove/index.html).
 
 ### Inline Keyboard Markup
