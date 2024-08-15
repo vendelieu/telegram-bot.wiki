@@ -96,7 +96,7 @@ message{ "*Test*" }.markup {
 ```
 
 ## Entities
-There is also a method for sending [`MessageEntity`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-message-entity/index.html).
+There is also a method for sending [`MessageEntity`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.msg/-message-entity/index.html).
 
 Example usage:
 
