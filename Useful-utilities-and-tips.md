@@ -27,7 +27,7 @@ If needed inside there is always the original [`update`](https://vendelieu.githu
 
 The library uses simple mechanism to initialize classes where your update processing methods are annotated with the provided annotations.
 
-[`ClassManagerImpl`](https://github.com/vendelieu/telegram-bot/blob/master/telegram-bot/src/main/kotlin/eu/vendeli/tgbot/core/ClassManagerImpl.kt) is used by default to invoke annotated methods.
+[`ClassManagerImpl`](https://github.com/vendelieu/telegram-bot/blob/master/telegram-bot/src/commonMain/kotlin/eu/vendeli/tgbot/implementations/ClassManagerImpl.kt) is used by default to invoke annotated methods.
 
 But if you want to use some other libraries for that you can redefine the [`ClassManager`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-class-manager/index.html) interface, \
 using your preferred mechanism and pass it on when initializing the bot.
