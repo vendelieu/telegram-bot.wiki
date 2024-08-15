@@ -120,7 +120,7 @@ Example usage:
 message { "usual text " - bold { "this is bold text" } - " continue usual" }.send(user, bot)
 ```
 
-All kinds of [entity types](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-entity-type/index.html?query=enum%20EntityType%20:%20Enum%3CEntityType%3E) are supported.
+All kinds of [entity types](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.msg/-entity-type/index.html) are supported.
 
 ## Caption
 Also, the `caption` method can be used to add captions to media files.
