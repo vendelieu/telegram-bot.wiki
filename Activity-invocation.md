@@ -15,7 +15,7 @@ After implementing the `Autowiring` interface - `T` will be available for passin
 ```kotlin
 @Injectable
 object UserResolver : Autowiring<UserRecord> {
-    override suspend fun get(update: ProcessedUpdate, bot: TelegramBot) {
+    override suspend fun get(update: ProcessedUpdate, bot: TelegramBot): UserRecord? {
         return userRepository.getUserByTgId(update.user.id)
     }
 }
