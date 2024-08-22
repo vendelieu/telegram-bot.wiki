@@ -19,38 +19,45 @@ Such a mechanism can be implemented in the library through a simple class that i
 
 ```kotlin
 @InputChain
-class Conversation {
-    object Name : ChainLink() {
-        override val breakCondition = BreakCondition { _, update, _ -> update.text.isEmpty() }
-        override val retryAfterBreak = true
-
-        override suspend fun action(user: User, update: ProcessedUpdate, bot: TelegramBot) {
-            bot.userData[user, "name"] = update.text
-
-            message { "Oh, ${update.text}, nice to meet you!" }
-            message { "How old are you?" }.send(user, bot)
-        }
-
+object ConversationChain {
+    object Name : BaseStatefulLink() {
+        override val breakCondition = BreakCondition { _, update, _ -> update.text.isBlank() }
         override suspend fun breakAction(user: User, update: ProcessedUpdate, bot: TelegramBot) {
             message {
                 "Please say your name, because that's what well-mannered people do :)"
             }.send(user, bot)
         }
+
+        override suspend fun action(user: User, update: ProcessedUpdate, bot: TelegramBot): String {
+            message { "Oh, ${update.text}, hey there" }.send(user, bot)
+            message { "How old are you?" }.send(user, bot)
+
+            return update.text
+        }
     }
 
-    object Age : ChainLink() {
+    object Age : BaseStatefulLink() {
         override val breakCondition = BreakCondition { _, update, _ -> update.text.toIntOrNull() == null }
-
-        override suspend fun action(user: User, update: ProcessedUpdate, bot: TelegramBot) {
-            val name = bot.userData[user, "name"]
-            message {
-                "I'm not good at remembering, but I remembered you! You're $name and you're ${update.text} years old."
-            }.send(user, bot)
-        }
-
         override suspend fun breakAction(user: User, update: ProcessedUpdate, bot: TelegramBot) {
             message {
                 "Perhaps it's not nice to ask your age, but maybe you can tell me anyway."
+            }.send(user, bot)
+        }
+
+        override suspend fun action(user: User, update: ProcessedUpdate, bot: TelegramBot): String {
+            message { "Pleased to meet you!" }.send(user, bot)
+
+            return update.text
+        }
+    }
+
+    object Final : ChainLink() {
+        override suspend fun action(user: User, update: ProcessedUpdate, bot: TelegramBot) {
+            val state = user.getAllState(ConversationChain)
+
+            message {
+                "I'm not good at remembering, but I remembered you! " +
+                        "You're ${state.Name} and you're ${state.Age} years old."
             }.send(user, bot)
         }
     }
@@ -63,11 +70,51 @@ And after we described the mechanism to start the processing, we just need to ca
 bot.inputListener.setChain(user, Conversation.Name)
 ```
 
-## `ChainStateManager`
+## Stateful Links
 
-There's also a mechanism to automatically save a state from each step.
+The `InputChain` mechanism, particularly when employing `StatefulLink` and its various implementations, offers a sophisticated approach to managing conversational states within applications, such as chatbots. This system automatically stores the result of the `action` function associated with each state, linking it directly to the user involved in the interaction (or other selected key).
 
-It requires adding [`ChainStateManager`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.ctx/-chain-state-manager/index.html) implementation to the parent class,
-also in the links themselves you can specify which parameter to save or make transformations through overriding [`stateSelector`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-chain-link/state-selector.html) parameter, by default `text` payload is taken.
+### Key Features
 
-Default implementation via `ConcurrentHashMap` - [`ChainStateManagerImpl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.implementations/-chain-state-manager-impl/index.html) is provided, but for serious projects it is recommended to use other solutions :).
+#### Automatic State Storage
+
+- By default, the outcome of the `action` function executed within a `StatefulLink` is automatically stored. This storage is linked to the user, ensuring personalized interactions based on past exchanges.
+  
+#### Customizable Keys
+
+- Developers have the flexibility to override the base implementation to specify custom keys for state association. This could range from identifiers unique to a chat session to any other relevant attribute that suits the application's requirements.
+
+#### Data Typing and Key Utilization
+
+- The foundational implementation, `BaseStatefulLink`, categorizes data as `String` types, utilizing `User.id` as the primary key for state association. This approach streamlines data management and retrieval processes.
+
+#### Unified Access to States
+
+- Should all `Link` objects within the InputChain utilize identical keys, the system generates functions that facilitate unified access to all states. This enhancement significantly simplifies the process of retrieving and managing state information across different parts of the application.
+
+### Usage Examples
+
+#### Retrieving All States
+
+To access all states associated with a particular chain for a given user, the following syntax can be employed:
+```kotlin
+user.getAllState(MyChain).LinkName
+```
+This command retrieves the data linked to the specified `LinkName` within `MyChain`, providing a comprehensive overview of the user's interaction history.
+
+#### Direct State Access
+
+Alternatively, for more granular control, states can be accessed directly through the links themselves:
+```kotlin
+Chain.LinkName.state.get(key)
+```
+Or, if querying the state within the current chain, `Chain.LinkName` may be omitted, simplifying the call to:
+```kotlin
+state.get(key)
+```
+
+### Benefits
+
+This methodology enables stricter data management protocols, offering rapid and convenient access to stored states. It enhances the efficiency of state retrieval and manipulation, contributing to a more seamless user experience.
+
+Default `BaseStatefulLink` implementation uses `ConcurrentHashMap`, but for serious projects it is recommended to use other solutions :)
