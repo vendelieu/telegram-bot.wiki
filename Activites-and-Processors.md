@@ -8,7 +8,15 @@ Also take a look at [handlers article](https://github.com/vendelieu/telegram-bot
 
 Activities are collected and prepared all context in compile time.
 
-If you want to limit the area in which the package will be searched, you can pass a parameter to ksp:
+If you want to limit the area in which the package will be searched, you can pass a parameter to plugin:
+
+```gradle
+ktGram {
+    packages = listOf("com.example.mybot")
+}
+```
+
+or without plugin through ksp:
 
 ```gradle
 ksp {
@@ -27,8 +35,16 @@ fun main() = runBlocking {
 }
 ```
 
-this option is added to be able to run multiple bot instances, to specify different packages you need to specify them with `;` separator.
+this option is added to be able to run multiple bot instances:
 
+```gradle
+ktGram {
+    packages = listOf("com.example.mybot", "com.example.mybot2")
+}
+```
+
+
+or if you're not using plugin to specify different packages you need to specify them with `;` separator:
 
 ```gradle
 ksp {
@@ -62,19 +78,18 @@ fun main() = runBlocking {
 
 ## Annotation
 
-Annotation Depends on the selected processing mode: 
+Annotation depends on the selected processing mode: 
 
 ### Webhooks
 
 In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
 
-By default it will use processor for annotations, but if you want to have some custom behaviour it also can be set through [`setBehaviour`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-behaviour.html):
+By default it will use processor for annotations, but if you want to have some custom behaviour it also can be set through [`setBehaviour`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-behaviour.html) (it is not necessary to assign the behavior in the controller itself every time, it is enough to assign it once during configuration):
 
 ```kotlin
 bot.update.setBehaviour {
-    // filter
    // ...any other actions
-   update(it) // annotation processor
+   update(it) // run annotation processor
 }
 ```
 
