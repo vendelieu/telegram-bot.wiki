@@ -53,6 +53,17 @@ suspend fun greeting(@ParamMapping("name") anyParameterName: String, user: User,
 
 And also it can be used for catching unnamed parameters, in cases where the parser is set up such that parameter names are skipped or even they absent, which passes by 'param_n' pattern, where `n` is its ordinal.
 
+For example such text - `myCommand?p1=v1&v2&p3=&p4=v4&p5=`, will be parsed to:
+* command - `myCommand`
+* parameters
+  * `p1` = `v1`
+  * `param_2` = `v2`
+  * `p3` = ``
+  * `p4` = `v4`
+  * `p5` = ``
+
+As you can see since second parameter don't have declared name it represented as `param_2`.
+
 So you can abbreviate the variable names in the callback itself and use clear readable names in the code.
 
 # Deeplink
