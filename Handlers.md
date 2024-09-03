@@ -177,5 +177,5 @@ These annotations provide a robust and flexible tools for handling commands, inp
 
 * [Activities & Processors](https://github.com/vendelieu/telegram-bot/wiki/Activites-and-Processors)
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
-* [FSM and Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-%7C-Conversation-handling)
+* [FSM and Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-and-Conversation-handling)
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
