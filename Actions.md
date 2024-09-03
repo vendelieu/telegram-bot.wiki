@@ -135,4 +135,4 @@ photo { "FILE_ID" }.caption { "Test caption" }.send(user, bot)
 # See also
 
 * [Bot context](https://github.com/vendelieu/telegram-bot/wiki/Bot-Context)
-* [FSM | Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-%7C-Conversation-handling)
+* [FSM | Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-and-Conversation-handling)
