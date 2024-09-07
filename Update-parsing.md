@@ -68,14 +68,12 @@ So you can abbreviate the variable names in the callback itself and use clear re
 
 # Deeplink
 
-Also, as a special case, if a `deepLink` is present, it will be passed as a parameter named `deepLink`. 
-
-Therefore, if you expect it in the `/start` command, you should declare it and if it is present, it will be passed.
+Considering the information from above if you expect deeplink in your start command you can catch it with:
 
 ```kotlin
 @CommandHandler(["/start"])
-suspend fun start(deepLink: String?, user: User, bot: TelegramBot) {
-    message { "deeplink is $deepLink" }.send(to = user, via = bot)
+suspend fun start(@ParamMapping("param_1") deeplink: String?, user: User, bot: TelegramBot) {
+    message { "deeplink is $deeplink" }.send(to = user, via = bot)
 }
 ```
 
