@@ -20,6 +20,7 @@ List of chosen parameters is below:
 * `ShippingQueryUpdate` -> `shippingQuery.invoicePayload`
 * `PreCheckoutQueryUpdate` -> `preCheckoutQuery.invoicePayload`
 * `PollUpdate` -> `poll.question`
+* `PurchasedPaidMediaUpdate` -> `purchasedPaidMedia.paidMediaPayload`
 
 # Parsing
 
