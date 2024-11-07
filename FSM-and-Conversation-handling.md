@@ -70,6 +70,30 @@ And after we described the mechanism to start the processing, we just need to ca
 bot.inputListener.setChain(user, Conversation.Name)
 ```
 
+# Links details
+
+All links have the same foundation and implementing [`Link<T>`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal.chain/-link/index.html) interface, which have such properties:
+
+Key Properties:
+
+* afterAction: An optional action to execute after the main action.
+* beforeAction: An optional action to execute before the main action.
+* breakCondition: A condition that, if met, will trigger a break in the chain.
+* chainingStrategy: Defines how the next link is determined.
+* retryAfterBreak: Indicates whether to retry the action after a break condition is met.
+
+Key Functions:
+
+* action: This is an abstract function that must be implemented to define the primary behavior of the link.
+* breakAction: An optional function that can be overridden to define behavior when a break condition is met.
+
+
+There are two types of links they are differentiated by state, stateless and stateful:
+
+## Stateless Links
+
+Stateless links are represented by the abstract class [`ChainLink`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-chain-link/index.html). This class serves as the foundation for creating links that do not maintain any state information between user interactions.
+
 ## Stateful Links
 
 The `InputChain` mechanism, particularly when employing `StatefulLink` and its various implementations, offers a sophisticated approach to managing conversational states within applications, such as chatbots. This system automatically stores the result of the `action` function associated with each state, linking it directly to the user involved in the interaction (or other selected key).
@@ -118,3 +142,7 @@ state.get(key)
 This methodology enables stricter data management protocols, offering rapid and convenient access to stored states. It enhances the efficiency of state retrieval and manipulation, contributing to a more seamless user experience.
 
 Default `BaseStatefulLink` implementation uses `ConcurrentHashMap`, but for serious projects it is recommended to use other solutions :)
+
+## Summarizing
+
+It is possible to use the proposed tools with different variations to create quite flexible interaction, if you have any questions contact us in chat, we will be glad to help :)
