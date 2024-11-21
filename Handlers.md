@@ -158,7 +158,7 @@ suspend fun test(user: User, bot: TelegramBot) {
 
 ### ArgParser
 
-You can define guards separately to control access to handlers, supported `@CommandHandler`, `@CommandHandler.CallbackQuery`, `@CommonHandler`:
+You can define custom argument parser separately to change parameters parsing behaviour for handlers, supported `@CommandHandler`, `@CommandHandler.CallbackQuery`, `@CommonHandler`:
 
 ```kotlin
 @CommandHandler(["text"])
@@ -167,6 +167,8 @@ suspend fun test(user: User, bot: TelegramBot) {
     //...
 }
 ```
+
+**see also [`defaultArgParser`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.utils/default-arg-parser.html)**
 
 # Conclusion
 
