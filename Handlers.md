@@ -162,7 +162,7 @@ You can define guards separately to control access to handlers, supported `@Comm
 
 ```kotlin
 @CommandHandler(["text"])
-@Guard(isAdminGuard::class)
+@ArgParser(SpaceArgParser::class)
 suspend fun test(user: User, bot: TelegramBot) {
     //...
 }
