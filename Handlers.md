@@ -27,6 +27,10 @@ A specialized version of the `CommandHandler` annotation designed specifically f
 
 _It's actually the same as just `@CommandHandler` with a preset `UpdateType.CALLBACK_QUERY` scope_.
 
+-   **value**: Specifies the keywords associated with the command.
+-   **autoAnswer**: Reply to `callbackQuery` automatically (call `answerCallbackQuery` before handling).
+
+
 ```kotlin
 @CommandHandler.CallbackQuery(["text"])
 suspend fun test(user: User, bot: TelegramBot) {
