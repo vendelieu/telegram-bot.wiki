@@ -87,7 +87,6 @@ Contains configuration for the bot's HTTP client.
 
 Manages logging levels for bot actions and HTTP requests.
 
-- `logger`: Logger which will be used for logging.
 - `botLogLevel`: Level of logs for bot actions.
 - `httpLogLevel`: Level of logs for HTTP requests.
 
