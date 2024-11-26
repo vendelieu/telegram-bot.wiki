@@ -53,7 +53,8 @@ object YourGuard : Guard {
 
 // ...
 
-@CommandHandler(["yourCommand"], guard = YourGuard::class) // InputHandler also is supported
+@CommandHandler(["yourCommand"])
+@Guard(YourGuard::class) // InputHandler also is supported
 fun command(bot: TelegramBot) {
    // command body
 }
