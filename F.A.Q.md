@@ -15,7 +15,3 @@ You need to add to `resources/META-INF/spring-devtools.properties`:
 ```properties
 restart.include.generated=/eu.vendeli
 ```
-
-## How to change logging level through `logback.xml`
-
-In order to maintain the overall logging level control capability the library uses an internal level filter, so if you want to change the level externally you need to set the internal level to `ALL`.
