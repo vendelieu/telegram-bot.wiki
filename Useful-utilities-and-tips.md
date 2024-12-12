@@ -66,23 +66,3 @@ fun main() = runBlocking {
 ```
 
 to include filtering in your command matching or excluding process take a look at guards or `@CommonHandler`.
-
-# Exception handling
-
-Exceptions received during activities invocation are put into [`caughtExceptions`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/caught-exceptions.html) channel and handler can be attached to them.
-
-There's example of using handler:
-
-```kotlin
-fun main() = runBlocking {
-    val bot = TelegramBot("BOT_TOKEN")
-
-    launch(Dispatchers.Unconfined) {
-        for (e in bot.update.caughtExceptions) {
-            // there you have exception and update that caused it, you can pass it to your handler there
-            delay(100)
-        }
-    }
-    bot.handleUpdates()
-}
-```
