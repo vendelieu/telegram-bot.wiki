@@ -69,7 +69,6 @@ To install ktor starter add additional to main dependency:
 
 ```gradle
 dependencies {
-    implementation("eu.vendeli:telegram-bot:x.y.z")
     implementation("eu.vendeli:ktor-starter:x.y.z") // there
     // change x.y.z to current library version
 }
