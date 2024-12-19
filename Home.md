@@ -38,7 +38,7 @@ Next, according to the processing priority:
 We are looking for a correspondence between the parsed data and the activities we are operating on.
 As we can see on the priority diagram, `Commands` always come first.
 
-I.e. if the text load in the update corresponds to any command, further search for `Inputs`, `Regexes` and of course execution of the `Unprocessed` action will not be performed.
+I.e. if the text load in the update corresponds to any command, further search for `Inputs`, `Common` and of course execution of the `Unprocessed` action will not be performed.
 
 The only thing is that if there is a `UpdateHandlers` will be triggered in parallel regardless.
 
