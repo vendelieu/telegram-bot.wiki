@@ -9,7 +9,7 @@ After receiving an update, the library performs three main steps, as we can see.
 
 # Processing
 
-Processing is to repackage the received update into the appropriate subclass of [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) depending on the payload being carried.
+Processing is to repackage the received update into the appropriate subclass of [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) depending on the payload being carried.
 
 This step is needed to make it easier to operate the update and to extend the processing capabilities.
 
@@ -46,7 +46,7 @@ The only thing is that if there is a `UpdateHandlers` will be triggered in paral
 
 Let's take a closer look at the commands and their processing.
 
-As you may have noticed, although the annotation for processing commands is called [`CommandHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-command-handler/index.html), it is more versatile than the classic concept in Telegram Bots.
+As you may have noticed, although the annotation for processing commands is called [`CommandHandler`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.annotations/-command-handler/index.html), it is more versatile than the classic concept in Telegram Bots.
 
 #### Scopes
 
@@ -80,7 +80,7 @@ We advise to use it without abuse, since it checks doing iteration over all entr
 
 ### Unprocessed
 
-And the final step, if the handler doesn't find any matching activity ([`UpdateHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-update-handler/index.html) works completely in parallel and don't count as usual activity), then the [`UnprocessedHandler`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-unprocessed-handler/index.html) comes into play, if it is set, it will handle this case, it may be useful to warn the user that something has gone wrong.
+And the final step, if the handler doesn't find any matching activity ([`UpdateHandler`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.annotations/-update-handler/index.html) works completely in parallel and don't count as usual activity), then the [`UnprocessedHandler`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.annotations/-unprocessed-handler/index.html) comes into play, if it is set, it will handle this case, it may be useful to warn the user that something has gone wrong.
 
 More detailed read in [Handlers article](https://github.com/vendelieu/telegram-bot/wiki/Handlers).
 
