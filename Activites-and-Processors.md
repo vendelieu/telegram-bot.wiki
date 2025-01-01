@@ -58,11 +58,11 @@ You have two types of flow processing updates:
 
 ## Functional 
 
-You establish the processing behavior through the lambda parameter function [`bot.handleUpdates() {}`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/handle-updates.html), or through [`bot.update.setListener`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-listener.html).
+You establish the processing behavior through the lambda parameter function [`bot.handleUpdates() {}`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot/-telegram-bot/handle-updates.html), or through [`bot.update.setListener`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-listener.html).
 
 You can read more about  functional processing in a [related article](https://github.com/vendelieu/telegram-bot/wiki/Functional-Dsl).
 
-See [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html).
+See [`FunctionalHandlingDsl`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.core/-functional-handling-dsl/index.html).
 
 ```kotlin
 fun main() = runBlocking {
@@ -82,9 +82,9 @@ Annotation depends on the selected processing mode:
 
 ### Webhooks
 
-In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
+In your controller (or another place where the `webhook` is processed), you call: [`bot.update.parseAndHandle(webhookString)`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.core/-tg-update-handler/index.html#706360827%2FFunctions%2F-880831646)
 
-By default it will use processor for annotations, but if you want to have some custom behaviour it also can be set through [`setBehaviour`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-behaviour.html) (it is not necessary to assign the behavior in the controller itself every time, it is enough to assign it once during configuration):
+By default it will use processor for annotations, but if you want to have some custom behaviour it also can be set through [`setBehaviour`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.core/-tg-update-handler/set-behaviour.html) (it is not necessary to assign the behavior in the controller itself every time, it is enough to assign it once during configuration):
 
 ```kotlin
 bot.update.setBehaviour {
