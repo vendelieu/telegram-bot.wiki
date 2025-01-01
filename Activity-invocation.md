@@ -2,13 +2,13 @@ During activity invocation, it is possible to pass the bot context, as it is dec
 
 The parameters that can be passed are: 
 
-* [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) (and all its subclasses) - current processing update.
-* [`User`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-user/index.html) - if present.
-* [`TelegramBot`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot/-telegram-bot/index.html) - current bot instance. 
+* [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) (and all its subclasses) - current processing update.
+* [`User`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types/-user/index.html) - if present.
+* [`TelegramBot`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot/-telegram-bot/index.html) - current bot instance. 
 
 It is also possible to add a custom type for passing. 
 
-To do this, add a class that implements [`Autowiring<T>`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.marker/-autowiring/index.html) and mark it with the [`@Injectable`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.annotations/-injectable/index.html) annotation. 
+To do this, add a class that implements [`Autowiring<T>`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.interfaces.marker/-autowiring/index.html) and mark it with the [`@Injectable`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.annotations/-injectable/index.html) annotation. 
 
 After implementing the `Autowiring` interface - `T` will be available for passing in target functions and will be obtained through the method described in the interface. 
 
