@@ -1,6 +1,6 @@
 # Operating with ProcessedUpdate
 
-The [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) is a generic class for updates which, depending on the original data, can be provided in different types ([`MessageUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-message-update/index.html), [`CallbackQueryUpdate`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-callback-query-update/index.html), etc.)
+The [`ProcessedUpdate`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-processed-update/index.html) is a generic class for updates which, depending on the original data, can be provided in different types ([`MessageUpdate`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-message-update/index.html), [`CallbackQueryUpdate`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-callback-query-update/index.html), etc.)
 
 So you can check the type of incoming data and further manipulate certain data with smartcasts, for example:
 
@@ -13,14 +13,14 @@ if (update !is MessageUpdate) {
 // Further on, ProcessedUpdate will be perceived as MessageUpdate.
 ```
 
-There's also an [`UserReference`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal/-user-reference/index.html) interface inside that lets you determine if there's a user reference inside, example use case:
+There's also an [`UserReference`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal/-user-reference/index.html) interface inside that lets you determine if there's a user reference inside, example use case:
 
 ```kotlin
 val user = if(update is UserReference) update.user else null
 
 ```
 
-If needed inside there is always the original [`update`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types/-update/index.html) in the update parameter.
+If needed inside there is always the original [`update`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types/-update/index.html) in the update parameter.
 
 
 # Dependency injection
@@ -29,7 +29,7 @@ The library uses simple mechanism to initialize classes where your update proces
 
 [`ClassManagerImpl`](https://github.com/vendelieu/telegram-bot/blob/master/telegram-bot/src/commonMain/kotlin/eu/vendeli/tgbot/implementations/ClassManagerImpl.kt) is used by default to invoke annotated methods.
 
-But if you want to use some other libraries for that you can redefine the [`ClassManager`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces/-class-manager/index.html) interface, \
+But if you want to use some other libraries for that you can redefine the [`ClassManager`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.interfaces/-class-manager/index.html) interface, \
 using your preferred mechanism and pass it on when initializing the bot.
 
 ```kotlin
