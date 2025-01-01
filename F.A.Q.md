@@ -25,3 +25,24 @@ If you want to change the engine used by the client you can simply change the [p
 The library uses `slf4j-api` and to use the provider you need you just need to add it to the dependencies.
 
 The library plugin automatically detects the use of the provider, if it is missing, `logback` will be used by default.
+
+## Catch exceptions within long-polling handler
+
+For example if you have an unstable connection and need to catch an error because of this, perhaps this approach will help you:
+
+```kotlin
+fun main() {
+    val bot = TelegramBot("TOKEN")
+
+    try {
+        bot.handleUpdates()
+    } catch (e: Exception) {
+        // handle if needed
+        
+        bot.update.stopListener()
+        bot.handleUpdates()
+    }
+}
+```
+
+Also you can take a look how it's done in [spring-starter](https://github.com/vendelieu/telegram-bot/blob/1584d40f9a94a8c31bba9e7614c0070155630a52/spring-ktgram-starter/src/jvmMain/kotlin/eu/vendeli/spring/starter/TelegramAutoConfiguration.kt#L53).
