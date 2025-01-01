@@ -15,3 +15,13 @@ You need to add to `resources/META-INF/spring-devtools.properties`:
 ```properties
 restart.include.generated=/eu.vendeli
 ```
+
+## How to change ktor engine
+
+If you want to change the engine used by the client you can simply change the (parameter)[https://vendelieu.github.io/telegram-bot/ktgram-gradle-plugin/eu.vendeli.ktgram.gradle/-kt-gram-ext/ktor-jvm-engine.html] in the (plugin settings)[https://vendelieu.github.io/telegram-bot/ktgram-gradle-plugin/eu.vendeli.ktgram.gradle/-kt-gram-ext/index.html].
+
+## How to use my favorite logging provider
+
+The library uses `slf4j-api` and to use the provider you need you just need to add it to the dependencies.
+
+The library plugin automatically detects the use of the provider, if it is missing, `logback` will be used by default.
