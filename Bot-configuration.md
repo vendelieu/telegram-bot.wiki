@@ -1,4 +1,4 @@
-Library provides plenty of configuration options, full list of which you can see in the [`BotConfiguration`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.types.internal.configuration/-bot-configuration/index.html) class description.
+Library provides plenty of configuration options, you can see api reference in the [`BotConfiguration`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal.configuration/-bot-configuration/index.html) class description.
 
 There are also two approaches to configuring the bot:
 
@@ -18,7 +18,7 @@ val bot = TelegramBot("BOT_TOKEN") {
 
 # ConfigLoader interface
 
-There is also the ability to configure through a special [`ConfigLoader`](https://vendelieu.github.io/telegram-bot/-telegram%20-bot/eu.vendeli.tgbot.interfaces.helper/-config-loader/index.html) interface,\
+There is also the ability to configure through a special [`ConfigLoader`](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.interfaces.helper/-config-loader/index.html) interface,\
  which you can use to load settings from external sources (`properties`, `command line args`, etc.).
 
 The implementation of this interface can be passed through a secondary constructor and the instance will be configured accordingly.
