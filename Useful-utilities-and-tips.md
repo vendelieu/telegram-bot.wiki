@@ -66,3 +66,28 @@ fun main() = runBlocking {
 ```
 
 to include filtering in your command matching or excluding process take a look at guards or `@CommonHandler`.
+
+# Generalize options for different methods
+
+If you have to apply the same optional parameters often, you can write a similar function that suits you and lighten the boilerplate code :)
+
+Some common properties are separated to [different interfaces](https://vendelieu.github.io/telegram-bot/telegram-bot/eu.vendeli.tgbot.types.internal.options/-options/index.html).
+
+```kotlin
+@Suppress("NOTHING_TO_INLINE")
+inline fun <T, R, O> T.markdownMode(crossinline block: O.() -> Unit = {}): T
+        where               T : TgAction<R>,
+                            T : OptionsFeature<T, O>,
+                            O : Options,
+                            O : OptionsParseMode =
+    options {
+        parseMode = ParseMode.Markdown
+        block()
+    }
+
+
+// ... and in your code
+
+message { "test" }.markdownMode().send(to, via)
+
+```
