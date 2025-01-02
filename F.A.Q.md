@@ -26,7 +26,7 @@ The library uses `slf4j-api` and to use the provider you need you just need to a
 
 The library plugin automatically detects the use of the provider, if it is missing, `logback` will be used by default.
 
-## Catch exceptions within long-polling handler
+## Catch network exceptions within long-polling handler
 
 For example if you have an unstable connection and need to catch an error because of this, perhaps this approach will help you:
 
