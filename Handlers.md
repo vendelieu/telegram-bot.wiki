@@ -184,3 +184,4 @@ These annotations provide robust and flexible tools for handling commands, input
 * [Activity invocation](https://github.com/vendelieu/telegram-bot/wiki/Activity-invocation)
 * [FSM and Conversation handling](https://github.com/vendelieu/telegram-bot/wiki/FSM-and-Conversation-handling)
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
+* [Aide](https://github.com/vendelieu/telegram-bot/wiki/Aide)
