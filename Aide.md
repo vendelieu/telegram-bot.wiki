@@ -83,7 +83,7 @@ fun handleInput(user: User, bot: TelegramBot) {
 graph TD
     A[Detect Action] --> B{Simple Call?}
     B -->|Yes| C{Has Send?}
-    B -->|No| D[No `send`]
+    B -->|No| D[No send]
     C -->|No| E[Add Send]
     C -->|Yes| F[Keep]
     D --> G[Show Warning]
