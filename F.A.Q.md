@@ -52,9 +52,9 @@ If you want to change the engine used by the client you can simply change the [p
 
 ## How to use my favorite logging provider
 
-The library uses `slf4j-api` and to use the provider you need you just need to add it to the dependencies.
+The library uses `slf4j-api` and to use the provider you just need to add it to the dependencies.
 
-The library plugin automatically detects the use of the provider, if it is missing, `logback` will be used by default.
+The library plugin automatically detects the use of the provider, if provider is missing, `logback` will be used by default.
 
 ## Catch network exceptions within long-polling handler
 
