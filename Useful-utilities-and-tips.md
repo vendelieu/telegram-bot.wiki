@@ -162,8 +162,3 @@ message { "test" }.markdownMode().send(to, via)
 
 ```
 
-# Processing context (Matched Regex, Parsed Parameters)
-
-There's also context collected while processing, for example you can access matches in `@CommonHandler.Regex` through `update._getRegexMatch()`.
-
-Or to get raw parsed parameters you can turn collecting them through config `processingCtxTargets` and access them through `update._getParsedParameters()`
