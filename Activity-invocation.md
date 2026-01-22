@@ -47,4 +47,3 @@ Summarizing everything, below here is an example of how function parameters are 
 
 * [Update parsing](https://github.com/vendelieu/telegram-bot/wiki/Update-parsing)
 * [Activities & Processors](https://github.com/vendelieu/telegram-bot/wiki/Activites-and-Processors)
-* [Aide](https://github.com/vendelieu/telegram-bot/wiki/Aide)
