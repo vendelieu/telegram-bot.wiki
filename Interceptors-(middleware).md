@@ -351,5 +351,6 @@ Use interceptors to keep your handlers focused on business logic while handling 
 
 ## See also
 
-* [Functional Handling DSL](https://github.com/vendelieu/telegram-bot/wiki/Functional-handling-DSL) - Functional update processing
+* [Handlers (incl. Functional DSL)](https://github.com/vendelieu/telegram-bot/wiki/Handlers) - Annotation- and DSL-based handler definition
+* [Sessions](https://github.com/vendelieu/telegram-bot/wiki/Sessions) - Per-chat / per-user state &amp; message tracking
 * [Guards](https://github.com/vendelieu/telegram-bot/wiki/Guards) - Handler-level permission checks
