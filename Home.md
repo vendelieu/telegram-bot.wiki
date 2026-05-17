@@ -3,9 +3,9 @@ Let's get an idea of how the library handles updates in general:
 
 ```mermaid
 flowchart LR
-    U[Telegram Update] --> P[Processing<br/>repackage to ProcessedUpdate]
-    P --> H[Handling<br/>match against activities]
-    H --> I[Invocation<br/>call handler with injected params]
+    U["Telegram Update"] --> P["Processing<br/>repackage to ProcessedUpdate"]
+    P --> H["Handling<br/>match against activities"]
+    H --> I["Invocation<br/>call handler with injected params"]
 ```
 
 After receiving an update, the library performs three main steps, as we can see.
@@ -36,13 +36,13 @@ Next, according to the processing priority:
 
 ```mermaid
 flowchart TD
-    Start([Parsed update]) --> Cmd{matches a @CommandHandler?}
-    Cmd -- yes --> CmdDone[Invoke command]
-    Cmd -- no --> Inp{user has pending input?}
-    Inp -- yes --> InpDone[Invoke @InputHandler]
-    Inp -- no --> Com{matches any @CommonHandler?}
-    Com -- yes --> ComDone[Invoke common handler]
-    Com -- no --> Unp[Invoke @UnprocessedHandler]
+    Start(["Parsed update"]) --> Cmd{"matches a @CommandHandler?"}
+    Cmd -- yes --> CmdDone["Invoke command"]
+    Cmd -- no --> Inp{"user has pending input?"}
+    Inp -- yes --> InpDone["Invoke @InputHandler"]
+    Inp -- no --> Com{"matches any @CommonHandler?"}
+    Com -- yes --> ComDone["Invoke common handler"]
+    Com -- no --> Unp["Invoke @UnprocessedHandler"]
     Start -. parallel .-> UH["@UpdateHandler — always runs"]
 ```
 
@@ -69,9 +69,9 @@ Below you can see how mapping by text payload and scope is done:
 
 ```mermaid
 flowchart LR
-    Text["text payload<br/>(e.g. /start)"] --> Match[CommandHandler lookup]
+    Text["text payload<br/>(e.g. /start)"] --> Match["CommandHandler lookup"]
     UpdType["update type<br/>(MESSAGE, CALLBACK_QUERY, ...)"] --> Match
-    Match --> Handler[Best-matching<br/>@CommandHandler function]
+    Match --> Handler["Best-matching<br/>@CommandHandler function"]
 ```
 
 <p align="center">
@@ -88,10 +88,10 @@ Below you can see an example of processing an update when there is no match on `
 
 ```mermaid
 flowchart LR
-    Upd[Update arrives] --> Cmd{matches a command?}
-    Cmd -- no --> InpPoint{user has<br/>an input-waiting point?}
+    Upd["Update arrives"] --> Cmd{"matches a command?"}
+    Cmd -- no --> InpPoint{"user has<br/>an input-waiting point?"}
     InpPoint -- yes --> Hit["Invoke matching @InputHandler<br/>(input is consumed)"]
-    InpPoint -- no --> Fallback[Fall through to Common / Unprocessed]
+    InpPoint -- no --> Fallback["Fall through to Common / Unprocessed"]
 ```
 
 ### Commons
